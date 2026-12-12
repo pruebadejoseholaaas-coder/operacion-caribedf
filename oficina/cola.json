@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "project": "Operacion Caribe",
+  "budget": {
+    "currency": "DOP",
+    "max_spend": 0,
+    "paid_apis_allowed": false,
+    "billing_card_allowed": false
+  },
+  "availability": {
+    "target": "24/7",
+    "guaranteed": false,
+    "resume_after_interruption": true
+  },
+  "tasks": []
+}
