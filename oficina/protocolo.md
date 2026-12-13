@@ -15,9 +15,21 @@
 - `ready`: lista para iniciar.
 - `in_progress`: en ejecución.
 - `blocked`: bloqueada por dependencia o recurso.
+- `paused_quota`: pausada porque se alcanzó el límite gratuito diario del modelo.
 - `review`: esperando revisión.
 - `done`: aceptada y verificada.
 - `cancelled`: cancelada sin borrar su historial.
+
+## Funcionamiento con límite diario
+
+1. La oficina trabaja mientras el modelo tenga cuota gratuita disponible.
+2. Si el proveedor informa que se alcanzó el límite diario, OPS detiene las nuevas solicitudes al modelo.
+3. Antes de pausar, se guarda el estado de la tarea, los cambios, los resultados y el siguiente paso pendiente.
+4. La tarea pasa a `paused_quota` y no se considera terminada ni se descarta.
+5. Se reanuda cuando la cuota se restablezca según las condiciones del proveedor.
+6. Si no se conoce el momento de reinicio, se espera una confirmación; no se hacen reintentos repetidos.
+
+No se debe eludir el límite mediante cuentas adicionales, claves distintas o servicios con coste. La cuota, el reinicio y la disponibilidad dependen del proveedor; por eso no se garantiza una jornada de 24 horas.
 
 ## Reglas de seguridad
 
@@ -29,10 +41,6 @@
 - No realizar cambios destructivos ni modificar la rama principal como parte de una tarea normal.
 - Si un servicio solicita tarjeta, habilita facturación o no permite confirmar el coste cero, se descarta.
 
-## Recuperación 24/7
-
-La disponibilidad 24/7 es un objetivo, no una garantía. Cada proceso debe poder detenerse y reanudarse sin perder la cola. Si un proveedor gratuito suspende el proceso, OPS conserva las tareas y las marca como pendientes. No se crean cuentas ni recursos alternativos que puedan generar cargos.
-
 ## Registro mínimo
 
-Cada ejecución debe anotar: ID de tarea, fecha, agente/rol, rama, archivos afectados, pruebas ejecutadas, resultado, bloqueos y siguiente paso.
+Cada ejecución debe anotar: ID de tarea, fecha, agente/rol, rama, archivos afectados, pruebas ejecutadas, resultado, cuota/límite observado si está disponible, bloqueos y siguiente paso.
