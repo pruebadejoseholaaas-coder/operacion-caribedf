@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "project": "Operacion Caribe",
+  "budget": {
+    "currency": "DOP",
+    "max_spend": 0,
+    "paid_apis_allowed": false,
+    "billing_card_allowed": false
+  },
+  "availability": {
+    "mode": "until_daily_free_model_quota_exhausted",
+    "target": "daily_free_quota",
+    "guaranteed": false,
+    "pause_on_quota_exhaustion": true,
+    "save_state_before_pause": true,
+    "resume_after_quota_reset": true,
+    "retry_until_reset": false
+  },
+  "tasks": []
+}
