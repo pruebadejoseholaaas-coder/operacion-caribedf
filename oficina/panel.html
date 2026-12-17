@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Oficina IA · Operación Caribe</title>
+<meta name="claude:search" content="Tablero de tareas para la oficina de agentes del videojuego Operación Caribe. Se crean tareas por rol, se cambia su estado, se anotan informes y errores, se pausa por cuota y se importa o exporta cola.json.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+:root{--b:#f3f7f6;--c:#fff;--t:#12302c;--l:#cfdcd9;--a:#08756a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--b:#0e1a19;--c:#172826;--t:#e4f2ef;--l:#2d4541;--a:#4cc9b8;color-scheme:dark}}
+:root[data-theme=dark]{--b:#0e1a19;--c:#172826;--t:#e4f2ef;--l:#2d4541;--a:#4cc9b8;color-scheme:dark}
+body{margin:0;padding:16px;background:var(--b);color:var(--t);font:15px system-ui,sans-serif}h1{font-size:20px;color:var(--a)}
+input,select,button,textarea{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--l);border-radius:6px;padding:6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+article{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start}small{opacity:.75;white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body>
+<h1>Oficina IA · Operación Caribe</h1><p>Presupuesto: RD$0. Este panel organiza el trabajo; no ejecuta agentes por sí solo.</p>
+<div class="bar"><select id="role"></select><input id="title" placeholder="Nueva tarea"><button id="add">Añadir</button></div>
+<div class="bar"><label>Cuota vuelve el <input type="date" id="reset"></label><button id="pause">Pausar por cuota</button><button id="resume">Reanudar</button></div>
+<div class="bar"><button id="exp">Ver/copiar cola.json</button><button id="imp">Importar lo pegado</button></div>
+<textarea id="io" rows="4" style="width:100%;box-sizing:border-box" placeholder="Aquí sale o se pega cola.json"></textarea>
+<p id="msg" role="status"></p><div id="list"></div><script>
+const SEED={"schema_version": 1, "project": "Operacion Caribe", "budget": {"currency": "DOP", "max_spend": 0, "paid_apis_allowed": false, "billing_card_allowed": false}, "availability": {"mode": "until_daily_free_model_quota_exhausted", "target": "daily_free_quota", "guaranteed": false, "pause_on_quota_exhaustion": true, "save_state_before_pause": true, "resume_after_quota_reset": true, "retry_until_reset": false}, "tasks": [{"id": "OPS-001", "role": "OPS", "title": "Elegir plataforma según edad y confirmar cuota", "criteria": "Plataforma elegida; límite y fecha de reinicio anotados", "status": "ready", "branch": "", "log": []}, {"id": "GEO-001", "role": "GEO", "title": "Ficha de un barrio de Santo Domingo", "criteria": "Calles y lugares con fuente y licencia", "status": "backlog", "branch": "", "log": []}, {"id": "DEV-001", "role": "DEV", "title": "Prueba pequeña: un letrero de colmado nuevo", "criteria": "Rama propia; npm test y npm run build pasan; PR en borrador", "status": "backlog", "branch": "", "log": []}, {"id": "QA-001", "role": "QA", "title": "Revisar DEV-001", "criteria": "Informe de pruebas y errores", "status": "backlog", "branch": "", "log": []}]};
+const S={backlog:"Pendiente",ready:"Lista",in_progress:"Trabajando",review:"Revisión",done:"Completada",blocked:"Bloqueada",paused_quota:"Pausa por cuota",cancelled:"Cancelada"};
+const R={DIR:"Director",GEO:"Geografía",REF:"Visual",MUN:"Mundo",DEV:"Programador",QA:"Calidad",OPS:"Coordinador"};
+const K="oficina-caribe";let d=SEED;try{d=JSON.parse(localStorage.getItem(K))||SEED}catch(e){}
+const $=i=>document.getElementById(i),now=()=>new Date().toLocaleString("es-DO");
+const el=(n,x)=>{const e=document.createElement(n);if(x)e.textContent=x;return e};
+const say=m=>$("msg").textContent=m;
+function save(){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){say("No se pudo guardar; copia cola.json.")}draw()}
+function move(t,s){t.log.push(now()+": "+S[t.status]+" → "+S[s]);t.status=s}
+function draw(){$("list").replaceChildren(...d.tasks.map(t=>{const a=el("article"),s=el("select");
+for(const k in S){const o=el("option",S[k]);o.value=k;s.append(o)}s.value=t.status;s.onchange=()=>{move(t,s.value);save()};
+const n=el("input");n.placeholder="Informe, error o rama (Enter)";n.onchange=()=>{t.log.push(now()+": "+n.value);save()};
+a.append(el("b",t.id+" · "+R[t.role]),el("div",t.title),el("small",t.criteria),s,n,el("small",t.log.slice(-5).join("\n")));return a}));
+$("reset").value=d.quota_reset||""}
+for(const k in R){const o=el("option",R[k]);o.value=k;$("role").append(o)}
+$("add").onclick=()=>{const v=$("title").value.trim(),r=$("role").value;if(!v)return;const n=d.tasks.filter(t=>t.role===r).length+1;
+d.tasks.push({id:r+"-"+String(n).padStart(3,"0"),role:r,title:v,criteria:"",status:"backlog",branch:"",log:[]});$("title").value="";save()};
+$("reset").onchange=()=>{d.quota_reset=$("reset").value;save()};
+$("pause").onclick=()=>{d.tasks.filter(t=>t.status==="in_progress").forEach(t=>{move(t,"paused_quota")});save();say("Tareas en curso pausadas.")};
+$("resume").onclick=()=>{const h=new Date().toLocaleDateString("en-CA");if(d.quota_reset&&h<d.quota_reset)return say("Todavía no llega la fecha de reinicio.");
+d.tasks.filter(t=>t.status==="paused_quota").forEach(t=>move(t,"in_progress"));save();say("Tareas reanudadas.")};
+$("exp").onclick=()=>{$("io").value=JSON.stringify(d,null,2);$("io").select();try{navigator.clipboard.writeText($("io").value).catch(()=>{})}catch(e){}};
+$("imp").onclick=()=>{try{const x=JSON.parse($("io").value);if(!x.tasks.every(t=>S[t.status]&&R[t.role]&&Array.isArray(t.log)))throw 0;d=x;save();say("Importado.")}catch(e){say("Ese texto no es un cola.json válido.")}};
+draw();
+</script></body></html>

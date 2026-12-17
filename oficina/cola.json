@@ -16,5 +16,44 @@
     "resume_after_quota_reset": true,
     "retry_until_reset": false
   },
-  "tasks": []
+  "tasks": [
+    {
+      "id": "OPS-001",
+      "role": "OPS",
+      "title": "Elegir plataforma según edad y confirmar cuota",
+      "criteria": "Plataforma elegida; límite y fecha de reinicio anotados",
+      "status": "in_progress",
+      "branch": "",
+      "log": [
+        "2026-12-17: elegido GitHub Copilot Free + Codespaces; cuota mensual"
+      ]
+    },
+    {
+      "id": "GEO-001",
+      "role": "GEO",
+      "title": "Ficha de un barrio de Santo Domingo",
+      "criteria": "Calles y lugares con fuente y licencia",
+      "status": "backlog",
+      "branch": "",
+      "log": []
+    },
+    {
+      "id": "DEV-001",
+      "role": "DEV",
+      "title": "Prueba pequeña: un letrero de colmado nuevo",
+      "criteria": "Rama propia; npm test y npm run build pasan; PR en borrador",
+      "status": "backlog",
+      "branch": "",
+      "log": []
+    },
+    {
+      "id": "QA-001",
+      "role": "QA",
+      "title": "Revisar DEV-001",
+      "criteria": "Informe de pruebas y errores",
+      "status": "backlog",
+      "branch": "",
+      "log": []
+    }
+  ]
 }
