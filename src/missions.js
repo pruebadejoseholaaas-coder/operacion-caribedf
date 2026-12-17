@@ -1,7 +1,7 @@
 // Cadena de misión urbana: comprar el recado, entregarlo y cocinarlo en casa.
 const KEY = 'operacion-caribe-mission-v1';
 const TEXT = [
-  'Compra 2 libras de arroz y 1 aceite en Colmado El Buen Vecino.',
+  'Compra 2 libras de arroz y 1 aceite en Colmado La Esquina Alegre.',
   'Lleva el recado a Empanadas Doña Rosa y pulsa E para entregarlo.',
   'Vuelve a casa y cocina la comida en la cocina.',
   'Completada. Doña Rosa te agradece el favor.'
