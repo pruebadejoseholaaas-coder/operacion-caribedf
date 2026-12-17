@@ -67,6 +67,20 @@
       "log": [
         "Revisada y aceptada"
       ]
+    },
+    {
+      "id": "DEV-002",
+      "role": "DEV",
+      "title": "Asegurar un motoconcho junto al punto inicial",
+      "criteria": "Al iniciar, hay un motoconcho estacionado a menos de 3.5 m del jugador y se puede abordar con E; si hacen falta cambios de código, npm test y npm run build pasan.",
+      "status": "done",
+      "branch": "tarea/dev-002",
+      "log": [
+        "2026-12-17: tarea asignada a programador desde oficina-copilot. El código actual ya define una moto abordable y calcula una ubicación junto al spawn; comprobar si satisface el criterio antes de modificar. No tocar package-lock.json sin seguimiento.",
+        "2026-12-17: programador confirmó que el mundo coloca el spawn en [6.8, -18.7], al jugador en [1.03, -18.07] y el motoconcho en [2.24, -20.81], a 3.00 m; src/main.js muestra la interacción E y permite abordarlo. No hubo cambios de código ni se requirió revisión de código.",
+        "2026-12-17: npm test (24/24) y npm run build completados correctamente; no se modificó código.",
+        "Siguiente paso: prueba manual al iniciar el juego, acercándose al motoconcho y pulsando E."
+      ]
     }
   ]
 }
