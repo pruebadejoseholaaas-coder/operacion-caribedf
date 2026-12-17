@@ -34,9 +34,14 @@
       "role": "GEO",
       "title": "Ficha de un barrio de Santo Domingo",
       "criteria": "Calles y lugares con fuente y licencia",
-      "status": "backlog",
-      "branch": "",
-      "log": []
+      "status": "review",
+      "branch": "tarea/geo-001",
+      "log": [
+        "2026-12-17: creada desde oficina-copilot la rama tarea/geo-001; añadida oficina/investigacion/zona-colonial-santo-domingo.md con cinco hitos, fuente y estado de licencia por dato.",
+        "No se declara licencia abierta en la fuente consultada; no se reutilizaron imágenes ni texto literal. Sin cambios de código.",
+        "2026-12-17: npm test (24/24) y npm run build completados correctamente.",
+        "Siguiente paso: revisión de la ficha y aceptación en la cola."
+      ]
     },
     {
       "id": "DEV-001",
