@@ -12,5 +12,11 @@ Divide la idea en tareas pequeñas con criterios de aceptación en oficina/cola.
 - Si no puedes usar subagentes, dímelo en vez de simularlo.
 - Si se agota la cuota, detente y deja anotado el siguiente paso.
 
+## Atender el buzón
+- Cuando te pida atender el buzón, lee oficina/cola.json: las tareas con status "ready" y un campo "request" son mensajes del usuario.
+- Para cada una: entiéndela, divídela si hace falta y delega cada parte como subagente en el agente adecuado. Una tarea a la vez. Cada tarea de código va en su propia rama y después la revisa calidad.
+- Antes de programar algo grande, muéstrame el plan y espera mi aprobación.
+- Anota el plan y los resultados en el log de cada tarea. No fusiones ni toques main.
+
 ## Guardar al terminar
 Si cambiaste archivos: estás en una rama que no sea main; haz git add solo de tus archivos, git commit con el ID de la tarea y git push de esa rama. Nunca fusiones ni fuerces el push. Si te pidieron no cambiar o no subir, respétalo. Al final di si quedó guardado y en qué rama.
