@@ -1,0 +1,144 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>La oficina caribeña</title>
+<meta name="claude:search" content="Oficina en 3D con siete robots con nombre y cargo originales, uno por agente del videojuego Operación Caribe. Cada escritorio muestra el estado de sus tareas según cola.json; al tocar un robot se ven sus tareas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#dff1ee;--ink:#0f3b40;--card:#fff;--f1:#f3d9a4;--w1:#46b3ad;--w2:#2f8f91;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d2326;--ink:#e3f5f1;--card:#163438;--f1:#5a4a35;--w1:#1f5c60;--w2:#174549;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d2326;--ink:#e3f5f1;--card:#163438;--f1:#5a4a35;--w1:#1f5c60;--w2:#174549;color-scheme:dark}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:13px system-ui,sans-serif}main{max-width:900px;margin:auto}h1{margin:0 0 6px;font-size:18px}
+#c{width:100%;height:min(65vh,520px);display:block;touch-action:pan-y;cursor:grab}#bs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#info,textarea{background:var(--card);color:var(--ink);border:1px solid var(--w2);border-radius:8px;padding:10px}textarea{width:100%;box-sizing:border-box}button{font:inherit;font-size:12px;padding:4px 8px}</style></head><body><main>
+<h1>La oficina caribeña</h1><p id="src">Arrastra para girar e inclinar. Clic derecho o Shift + arrastrar para moverte. Rueda o pellizco para acercar. Teclas: flechas o WASD, Q y E. Toca un robot para ir hasta él.</p><canvas id="c" aria-label="Oficina 3D con siete robots. Arrastra para girar."></canvas><div id="bs"><button id="zin">＋ Acercar</button> <button id="zout">－ Alejar</button> <button id="zall">Vista completa</button></div><div id="mvb" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><button id="mL" aria-label="Mover a la izquierda">◀</button><button id="mF" aria-label="Mover adelante">▲</button><button id="mB" aria-label="Mover atrás">▼</button><button id="mR" aria-label="Mover a la derecha">▶</button><button id="rL">⟲ Girar</button><button id="rR">⟳ Girar</button><button id="pU">⤒ Subir cámara</button><button id="pD">⤓ Bajar cámara</button></div><div id="bk"></div>
+<p id="info" role="status">Nadie seleccionado.</p><section id="bz" style="background:var(--card);border:1px solid var(--w2);border-radius:10px;padding:10px;margin:10px 0"><b>Buzón de Chichí (coordinador)</b>
+<p id="md" style="margin:4px 0">Modo: solo en esta página.</p>
+<textarea id="mt" rows="3" maxlength="2000" placeholder="Escribe tu pedido, pregunta, idea, error, enlace o texto para guardar"></textarea>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"><select id="mk"><option value="pedido">Pedido</option><option value="pregunta">Pregunta</option><option value="idea">Idea</option><option value="error">Error</option><option value="material">Enlace o texto</option></select>
+<select id="mp"><option value="normal">Normal</option><option value="alta">Urgente</option></select>
+<select id="mr"><option value="OPS">Para: Chichí decide</option><option value="DIR">Ramón</option><option value="GEO">Yomaira</option><option value="REF">Luisa</option><option value="MUN">Taíno</option><option value="DEV">Neno</option><option value="QA">Mirta</option></select>
+<button id="me">Enviar a Chichí</button><button id="mc">Copiar instrucción para Copilot</button><button id="mj">Copiar cola.json</button></div>
+<p id="ms" role="status" style="margin:4px 0"></p><div id="ml"></div></section><details><summary>Actualizar estados</summary><p>Pega aquí el contenido de oficina/cola.json.</p><textarea id="j" rows="5"></textarea><button id="b">Actualizar oficina</button></details></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+const A=[["DIR","Ramón",0xe9a82f,-4.5,-4.2],["GEO","Yomaira",0x3f9d5a,-1.2,-4.2],["REF","Luisa",0xd9588a,1.2,-4.2],["MUN","Taíno",0x8a6bd1,4.2,-4.2],["DEV","Neno",0x2f7fd0,1.4,2.6],["QA","Mirta",0xe0603f,4.8,2.6],["OPS","Chichí",0x12998a,-3.5,2.3]];
+const ROL={DIR:"Director",GEO:"Investigador geográfico",REF:"Investigador visual",MUN:"Diseñador del mundo",DEV:"Programador",QA:"Control de calidad",OPS:"Coordinador"};
+const S=[["in_progress","Trabajando",0x3fbf6b],["review","En revisión",0xe9a82f],["paused_quota","Pausa por cuota",0x8c8c99],["blocked","Bloqueado",0xe04b4b],["ready","Con tarea lista",0x4a9be0]];
+const $=i=>document.getElementById(i);let d={tasks:[]},bots={};let zm=1,zt=1,tx=3.5,ty=.6,tz=0,ttx=3.5,tty=.6,ttz=0;const cz=v=>Math.max(.06,Math.min(1.1,v));let rot=.55,pi=.66,dy=0,pan=false;const mv=(r,f)=>{ttx=Math.max(-6,Math.min(13,ttx+Math.cos(rot)*r-Math.sin(rot)*f));ttz=Math.max(-5.5,Math.min(5.8,ttz-Math.sin(rot)*r-Math.cos(rot)*f))};
+const st=k=>S.find(s=>d.tasks.some(t=>t.role===k&&t.status===s[0]))||["","Libre",0x99aaaa];
+function show(k){const a=A.find(a=>a[0]===k),m=d.tasks.filter(t=>t.role===k);if(bots[k]){const p=bots[k].g.position;ttx=p.x;ttz=p.z;tty=1.5;zt=.2}$("info").textContent=a[1]+", "+ROL[k].toLowerCase()+" ("+st(k)[1]+"): "+(m.map(t=>t.id+" "+(t.title||"")+" ["+t.status+"]").join(" · ")||"sin tareas anotadas.")}
+function paint(){$("bk").replaceChildren(...A.map(a=>{const b=document.createElement("button");b.textContent=a[1]+" ("+ROL[a[0]]+"): "+st(a[0])[1];b.onclick=()=>show(a[0]);if(bots[a[0]])bots[a[0]].lamp.material.color.setHex(st(a[0])[2]);return b}))}
+function load(x){if(!Array.isArray(x.tasks))throw 0;d=x;paint();lista()}
+$("b").onclick=()=>{try{load(JSON.parse($("j").value));$("src").textContent="Estados actualizados con lo que pegaste."}catch(e){$("src").textContent="Ese texto no es un cola.json válido. Cópialo completo."}};
+try{
+const R=new THREE.WebGLRenderer({canvas:$("c"),antialias:true,alpha:true,powerPreference:"low-power"});R.setPixelRatio(1);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100),world=new THREE.Group();sc.add(world);
+sc.add(new THREE.HemisphereLight(0xffffff,0x35555a,.85));const sun=new THREE.DirectionalLight(0xfff0d8,.6);sun.position.set(5,10,6);sc.add(sun);
+const mats={},M=c=>mats[c]||(mats[c]=new THREE.MeshPhongMaterial({color:c,shininess:50}));
+const glow=c=>new THREE.MeshBasicMaterial({color:c});
+const add=(p,g,m,x,y,z)=>{const o=new THREE.Mesh(g,typeof m==="number"?M(m):m);o.position.set(x,y,z);p.add(o);return o};
+const B=(w,h,l)=>new THREE.BoxGeometry(w,h,l),Y=(a,b,h,n=12)=>new THREE.CylinderGeometry(a,b,h,n),Sp=r=>new THREE.SphereGeometry(r,14,10),T=(r,t)=>new THREE.TorusGeometry(r,t,6,20);
+add(world,B(20,.3,12),0xe8cf98,3.5,-.15,0);add(world,B(20,2.6,.2),0x2f8f91,3.5,1.3,-6);add(world,B(.2,2.6,12),0x46b3ad,-6.5,1.3,0);
+for(const x of[-4,0,4])add(world,B(2.4,1.2,.05),glow(0xbfeaff),x,1.5,-5.87);
+for(const [x,z] of[[-5.6,5],[5.6,-5]]){add(world,Y(.35,.25,.6),0xb5653a,x,.3,z);for(let i=0;i<6;i++){const l=add(world,B(.12,.03,1),0x2f9e58,x,1,z);l.rotation.set(-.5,i*1.05,0,"YXZ");l.translateZ(.4)}}
+add(world,B(13.8,.02,1.9),0x9fb8bb,.4,.01,0);
+add(world,B(20,.18,.12),0xf4efe2,3.5,.09,-5.93);add(world,B(.12,.18,12),0xf4efe2,-6.43,.09,0);
+const clk=add(world,Y(.4,.4,.06),0xf4efe2,2,2.25,-5.85);clk.rotation.x=1.57;add(world,B(.03,.3,.02),0x222222,2,2.28,-5.8);add(world,B(.22,.03,.02),0x222222,2.08,2.25,-5.8);
+add(world,B(.06,1.3,2.4),0xf8f8f2,-6.4,1.5,-1);add(world,B(.07,1.36,2.46),0x888888,-6.42,1.5,-1);
+[[0xffd35a,-1.6,1.9],[0x7dd3a8,-1,1.6],[0xff8fa8,-.3,1.95],[0x8fb8ff,.4,1.7]].forEach(([c,z,y])=>add(world,B(.02,.28,.28),c,-6.34,y-.1,z-.5));
+add(world,B(.02,.04,1.6),0x2b6cb0,-6.34,1.2,-1);
+[[0x1f4fa8,-.25,-.35],[0xc8202f,.25,-.35],[0xc8202f,-.25,.35],[0x1f4fa8,.25,.35]].forEach(([c,a,b])=>add(world,B(.02,.36,.5),c,-6.4,1.7+b*.0+(b>0?-.18:.18),3.2+a*1.0));
+add(world,B(.025,.1,1.0),0xf8f8f8,-6.38,1.7,3.2);add(world,B(.025,.72,.1),0xf8f8f8,-6.38,1.7,3.2);
+add(world,B(.5,2.1,1.8),0x8a5a32,-6.1,1.05,-4.6);[0xd9588a,0x2f7fd0,0xe9a82f,0x3f9d5a,0x8a6bd1,0xe0603f].forEach((c,i)=>{add(world,B(.3,.16,.18),c,-5.8,.55+Math.floor(i/3)*.7+.0,-5.2+(i%3)*.5);add(world,B(.3,.16,.18),c,-5.8,.35+Math.floor(i/3)*.7,-5.1+(i%3)*.5)});
+add(world,B(.8,1.4,.8),0x8c98a0,6,.7,4.6);for(let i=0;i<3;i++){add(world,B(.7,.38,.02),0xa6b2b8,6,.3+i*.45,4.2);add(world,B(.25,.04,.02),0x333333,6,.3+i*.45,4.18)}
+add(world,B(.5,1,.5),0xdfe7ea,6.1,.5,.2);add(world,Y(.22,.22,.6),0x7fd0ff,6.1,1.3,.2);add(world,Y(.04,.04,.1),0xe04b4b,6.1,.85,.46);
+add(world,B(1,.7,.7),0xb9824c,6.1,.35,-2.9);add(world,B(.4,.45,.35),0x333a3d,6.1,.92,-2.9);add(world,Y(.06,.06,.12),0xffffff,5.95,.75,-2.7);
+add(world,Y(.2,.17,.4),0x3a4a50,-2,.2,3.2);add(world,Y(.2,.17,.4),0x3a4a50,2.1,.2,-3.4);
+add(world,B(.9,.05,.6),0xe8dcc0,-2.2,.03,5.2);
+const glassM=new THREE.MeshPhongMaterial({color:0x9fe3ee,transparent:true,opacity:.22,shininess:90});
+const sign=(t,x,y,z)=>{const cv=document.createElement("canvas");cv.width=320;cv.height=64;const q=cv.getContext("2d");q.fillStyle="rgba(15,59,64,.9)";q.fillRect(0,0,320,64);q.fillStyle="#fff";q.textAlign="center";q.font="bold 30px system-ui,sans-serif";q.fillText(t,160,43);const p=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv)}));p.scale.set(2.2,.44,1);p.position.set(x,y,z);world.add(p)};
+add(world,B(.05,2.2,6.2),glassM,7.3,1.1,-2.9);add(world,B(6.4,2.2,.05),glassM,10.4,1.1,.2);add(world,B(.1,2.2,.1),0x8c98a0,7.3,1.1,.2);
+sign("Sala de reuniones",10.4,2.7,-.2);sign("Zona de descanso",10.4,2.7,.6);
+add(world,B(4.6,.02,2.6),0x2c6f73,10.4,.01,-2.6);
+add(world,B(3.2,.1,1.4),0xb9824c,10.4,.85,-2.6);for(const [a,b] of[[-1.4,-.55],[1.4,-.55],[-1.4,.55],[1.4,.55]])add(world,B(.1,.85,.1),0x6b4a2a,10.4+a,.42,-2.6+b);
+for(let i=0;i<8;i++){const cx=9.2+(i%4)*.8,cz=i<4?-3.65:-1.55;add(world,Y(.28,.28,.07),0x26343a,cx,.5,cz);const bk=add(world,B(.5,.5,.06),0x26343a,cx,.8,cz+(i<4?-.25:.25));add(world,Y(.03,.03,.5),0x8c98a0,cx,.25,cz)}
+add(world,B(.5,.02,.35),0xffffff,9.6,.91,-2.6);add(world,B(.5,.02,.35),0xfff5c0,11.2,.91,-2.4);add(world,Y(.08,.07,.12,10),0xf4efe2,10.4,.96,-2.6);
+add(world,B(3.4,1.6,.06),0x1b2a2f,10.4,1.6,-5.85);add(world,B(3.2,1.4,.02),0xeaf6f4,10.4,1.6,-5.81);
+[[0x4a9be0,-1.05],[0x3fbf6b,0],[0xe9a82f,1.05]].forEach(([c,dx])=>{add(world,B(.9,.1,.02),c,10.4+dx,2.2,-5.79);for(let j=0;j<3;j++)add(world,B(.7,.2,.02),0xffffff,10.4+dx,1.95-j*.3,-5.79).material=M(j?0xdde8e6:0xffffff)});
+add(world,B(10,.02,.1),0x5a3a22,10.4,.02,-.9);
+add(world,Y(1.7,1.7,.02,28),0x3b8a8c,11,.02,3.1);
+add(world,B(2.4,.45,.9),0xe0603f,11,.28,4.3);add(world,B(2.4,.8,.2),0xc2492d,11,.7,4.75);for(const s of[-1.3,1.3])add(world,B(.2,.6,.9),0xc2492d,11+s,.4,4.3);
+for(const dx of[-.6,.6])add(world,B(.6,.35,.15),0xffd35a,11+dx,.65,4.6);
+add(world,B(1.2,.08,.6),0xb9824c,11,.4,2.6);for(const a of[-.5,.5])add(world,B(.08,.4,.08),0x6b4a2a,11+a,.2,2.6);add(world,Y(.08,.07,.12,10),0xf4efe2,10.8,.5,2.6);add(world,Y(.08,.07,.12,10),0xf4efe2,11.3,.5,2.6);
+add(world,B(1.3,.07,1.3),0x2f8f4a,8.9,.75,3.3);for(const [a,b] of[[-.55,-.55],[.55,-.55],[-.55,.55],[.55,.55]])add(world,B(.07,.75,.07),0x5a3a22,8.9+a,.37,3.3+b);
+for(let i=0;i<5;i++)add(world,B(.14,.02,.07),0xffffff,8.65+(i%3)*.2,.8,3.15+Math.floor(i/3)*.2);
+for(const [a,b] of[[-.95,0],[.95,0],[0,-.95],[0,.95]]){add(world,Y(.2,.2,.45),0xb9824c,8.9+a,.22,3.3+b)}
+add(world,B(.9,1.8,.8),0xdfe7ea,13,.9,1.6);add(world,B(.06,.9,.5),0xb8c4c8,12.57,1.2,1.6);add(world,B(.9,.05,.8),0x8c98a0,13,1.2,1.6);
+add(world,Y(.3,.22,.5),0xb5653a,8,.25,4.9);for(let i=0;i<5;i++){const l=add(world,B(.12,.03,1),0x2f9e58,8,1,4.9);l.rotation.set(-.5,i*1.25,0,"YXZ");l.translateZ(.4)}
+add(world,Y(.2,.17,.4),0x3a4a50,8,.2,-.4);
+const frostM=new THREE.MeshPhongMaterial({color:0xe6f6f3,transparent:true,opacity:.7,shininess:40});
+const lint=(x,z,v)=>add(world,v?B(.1,.12,1.5):B(1.5,.12,.1),0x8c98a0,x,2.15,z);
+const wV=(x,a,b,gap,m)=>{const g=(p,q)=>{if(q-p>.05)add(world,B(.06,2.2,q-p),m,x,1.1,(p+q)/2)};if(gap==null)g(a,b);else{g(a,gap-.7);g(gap+.7,b);lint(x,gap,1)}};
+const wH=(z,a,b,gaps,m)=>{let p=a;[...gaps,b+.7].forEach((c,i)=>{const q=c-.7;if(q-p>.05)add(world,B(q-p,2.2,.06),m,(p+q)/2,1.1,z);if(i<gaps.length)lint(c,z,0);p=c+.7})};
+wH(-1,-6.5,7.3,[-4.5,0,4.2],glassM);wV(-2.5,-6,-1,null,glassM);wV(2.5,-6,-1,null,glassM);
+wH(1,-6.5,-.6,[-3.5],frostM);wH(1,-.6,7.3,[3.5],glassM);wV(-.6,1,6,null,frostM);wV(7.3,1,6,null,glassM);
+sign("Dirección",-4.5,2.75,-1);sign("Investigación",0,2.75,-1);sign("Diseño",4.9,2.75,-1);sign("Coordinación",-3.5,2.75,1);sign("Ingeniería",3.5,2.75,1);
+add(world,B(3.4,.02,2.4),0x7a4a3a,-4.5,.012,-3.6);add(world,B(4.4,.02,2.4),0x3f7f6a,0,.012,-3.6);add(world,B(3.6,.02,2.4),0x5b4a8a,4.9,.012,-3.6);add(world,B(6.2,.02,3.2),0x2c5f8f,4,.012,3.2);
+add(world,B(5.2,.02,4.4),0x7a2e2e,-3.5,.012,3.6);add(world,B(4.6,.02,3.8),0x8c3a3a,-3.5,.014,3.6);
+add(world,B(3.4,.14,1.3),0x4a2f1c,-3.5,.88,3);for(const x of[-4.9,-2.1])add(world,B(.7,.8,1.1),0x3b2414,x,.4,3);
+add(world,B(.9,1.1,.15),0x1d1d22,-3.5,1,1.75);add(world,B(.5,.08,.15),0xe0b64a,-3.5,.97,3.45);
+add(world,Y(.03,.03,.3),0xe0b64a,-2.3,1.05,3);add(world,Sp(.17),0x2f7fd0,-2.3,1.3,3);add(world,Y(.1,.06,.25),0xe0b64a,-4.7,1.05,3.2);
+add(world,B(.5,2.1,1.8),0x5a3a22,-6.1,1.05,1.9);[0xe9a82f,0x2f7fd0,0xd9588a,0x3f9d5a].forEach((c,i)=>{add(world,B(.3,.18,.16),c,-5.8,.5+Math.floor(i/2)*.8,1.4+(i%2)*.6)});
+add(world,B(.9,.5,2),0x1d1d22,-1.1,.28,4.6);add(world,B(.2,.8,2),0x1d1d22,-.78,.7,4.6);add(world,B(.8,.06,.6),0xb9824c,-2,.4,4.6);add(world,Y(.08,.07,.12,10),0xf4efe2,-2,.47,4.6);
+
+
+for(const [k,n,c,x,z] of A){const g=new THREE.Group();g.position.set(x,0,z);g.userData.k=k;world.add(g);const dark=0x26343a,metal=0xb8c4c8;
+add(g,B(2,.12,.9),0xb9824c,0,.85,.65);for(const s of[-.9,.9])add(g,B(.1,.82,.7),dark,s,.41,.65);
+add(g,B(.8,.5,.06),dark,.45,1.3,.85);add(g,B(.7,.4,.02),glow(0x2bd6c4),.45,1.3,.81);add(g,B(.7,.04,.25),dark,-.1,.93,.45);add(g,Y(.09,.08,.2),c,-.7,1,.6);
+add(g,Y(.4,.45,.12),dark,0,.45,-.25);add(g,Y(.08,.08,.45),metal,0,.22,-.25);
+add(g,Y(.09,.08,.14,10),0xf4efe2,.85,.97,.5);add(g,Y(.075,.075,.02,10),0x5a3a22,.85,1.04,.5);add(g,B(.3,.03,.4),0xffffff,-.55,.93,.78).rotation.y=.2;add(g,B(.3,.03,.4),0xfff5c0,-.5,.96,.75).rotation.y=-.15;
+add(g,Y(.1,.12,.04),dark,-.88,.93,.4);add(g,Y(.012,.012,.5),metal,-.88,1.17,.4).rotation.z=.4;add(g,new THREE.ConeGeometry(.1,.14,10),0xffd35a,-.78,1.4,.4);
+add(g,Y(.05,.05,.12),0x2f7fd0,.2,.97,.9);add(g,B(.1,.1,.01),0xffd35a,.95,1.35,.88);
+const bot=new THREE.Group();bot.position.z=-.2;g.add(bot);
+add(bot,B(.7,.7,.45),c,0,1,0);add(bot,B(.42,.32,.03),dark,0,1.08,.24);
+[0x7dffb0,0xffd35a,0xff6b6b].forEach((v,i)=>add(bot,Sp(.035),glow(v),-.12+i*.12,1.15,.26));
+for(let i=0;i<3;i++)add(bot,B(.3,.025,.02),metal,0,.82-i*.06,.235);
+for(const s of[-.29,.29])for(const y of[.72,1.28])add(bot,Sp(.028),metal,s,y,.23);
+add(bot,Y(.11,.14,.16),metal,0,1.43,0);for(let i=0;i<2;i++)add(bot,T(.13,.02),dark,0,1.39+i*.07,0).rotation.x=Math.PI/2;
+const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.45,1.25,0);bot.add(a);add(a,Sp(.12),metal,0,0,0);add(a,Y(.065,.065,.36),dark,0,-.18,.04);add(a,Sp(.085),c,0,-.36,.07);add(a,Y(.055,.07,.42),metal,0,-.33,.3).rotation.x=1.42;for(const f of[-.05,.05])add(a,B(.035,.035,.14),dark,f,-.3,.56);return a});
+const h=new THREE.Group();h.position.y=1.8;bot.add(h);const boxy={DEV:1,REF:1,QA:1}[k];
+add(h,boxy?B(.75,.55,.5):Sp(.36),c,0,0,0);add(h,B(.52,.22,.1),dark,0,0,boxy?.23:.31);
+for(const s of[-.13,.13])add(h,Sp(.055),glow(0x8ff5ff),s,0,boxy?.29:.36);
+for(const s of[-.39,.39]){add(h,Y(.1,.1,.09),metal,s,0,0).rotation.z=1.57}
+if(k==="DIR"){add(h,Y(.5,.5,.05),0xe8cf8a,0,.3,0);add(h,Y(.24,.3,.22),0xe8cf8a,0,.42,0)}
+if(k==="GEO"){add(h,T(.52,.02),metal,0,.02,0).rotation.x=1.3;add(h,Sp(.07),glow(0xffffff),.5,.1,0);add(h,Y(.18,.04,.08),metal,0,.45,0)}
+if(k==="REF"){add(h,Y(.17,.17,.22),dark,0,0,.36).rotation.x=1.57;add(h,T(.17,.025),metal,0,0,.48);add(h,B(.2,.12,.15),dark,.2,.34,0)}
+if(k==="MUN"){add(h,Y(0,.12,.25),0xffd35a,0,.6,0);add(h,Y(.12,.12,.25),c,0,.38,0)}
+if(k==="DEV"){for(let i=0;i<4;i++)add(h,B(.3-i%2*.1,.02,.02),glow(0x7dffb0),0,.2-i*.04,.26);for(const s of[-.2,.2])add(h,Y(.015,.015,.3),metal,s,.4,0)}
+if(k==="QA"){add(h,T(.14,.028),dark,.13,0,.34);add(h,B(.05,.22,.04),dark,.27,-.18,.34).rotation.z=.7}
+if(k==="OPS"){add(h,T(.41,.035),dark,0,.02,0);add(h,B(.04,.04,.35),dark,-.4,-.16,.17);add(h,Sp(.06),dark,-.36,-.17,.36)}
+add(h,Y(.012,.012,.25),metal,-.2,.43,-.1);const lamp=add(h,Sp(.07),glow(0x99aaaa),-.2,.58,-.1);
+{const cv=document.createElement("canvas");cv.width=320;cv.height=110;const x2=cv.getContext("2d");x2.fillStyle="rgba(255,255,255,.93)";x2.fillRect(4,4,312,102);x2.textAlign="center";x2.fillStyle="#12302c";x2.font="bold 44px system-ui,sans-serif";x2.fillText(n,160,50);x2.fillStyle="#"+c.toString(16).padStart(6,"0");x2.fillRect(80,60,160,3);x2.fillStyle="#12302c";x2.font="26px system-ui,sans-serif";x2.fillText(ROL[k],160,92);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv)}));sp.scale.set(2.1,.72,1);sp.position.set(0,3.4,0);g.add(sp)}
+bots[k]={g,h,arms,lamp}}
+let drag=null,moved=0;const c=$("c");
+c.onpointerdown=e=>{drag=e.clientX;dy=e.clientY;pan=e.button===2||e.shiftKey;moved=0;c.setPointerCapture(e.pointerId)};c.oncontextmenu=e=>e.preventDefault();
+c.onpointermove=e=>{if(drag===null)return;const vx=e.clientX-drag,vy=e.clientY-dy;moved+=Math.abs(vx)+Math.abs(vy);if(pan){const k=.0035*24*zm;mv(-vx*k,vy*k)}else{rot+=vx*.006;pi=Math.max(.12,Math.min(1.45,pi+vy*.005))}drag=e.clientX;dy=e.clientY};
+c.onpointercancel=()=>drag=null;c.addEventListener("wheel",e=>{e.preventDefault();zt=cz(zt*(e.deltaY>0?1.15:.87))},{passive:false});window.addEventListener("keydown",e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;const k=e.key.toLowerCase(),m={arrowleft:[-.7,0],a:[-.7,0],arrowright:[.7,0],d:[.7,0],arrowup:[0,.7],w:[0,.7],arrowdown:[0,-.7],s:[0,-.7]};if(m[k]){mv(m[k][0],m[k][1]);e.preventDefault()}else if(k==="q")rot-=.15;else if(k==="e")rot+=.15});let pd=0;const td=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);c.addEventListener("touchstart",e=>{pd=e.touches.length===2?td(e):0},{passive:true});c.addEventListener("touchmove",e=>{if(e.touches.length===2&&pd){const n=td(e);zt=cz(zt*pd/n);pd=n;moved=99}},{passive:true});
+c.onpointerup=e=>{drag=null;if(moved>6)return;const r=c.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);let o=(ray.intersectObjects(world.children,true)[0]||{}).object;while(o&&!o.userData.k)o=o.parent;if(o)show(o.userData.k)};
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+setInterval(()=>{if(document.hidden)return;const w=c.clientWidth,hh=c.clientHeight;if(c.width!==w||c.height!==hh){R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
+zm+=(zt-zm)*.25;tx+=(ttx-tx)*.25;ty+=(tty-ty)*.25;tz+=(ttz-tz)*.25;const dist=24*zm*Math.max(1,1.3/cam.aspect);cam.position.set(tx+Math.sin(rot)*Math.cos(pi)*dist,Math.max(.35,ty+Math.sin(pi)*dist),tz+Math.cos(rot)*Math.cos(pi)*dist);cam.lookAt(tx,ty,tz);
+const t=still?0:performance.now()/1000;A.forEach(([k],i)=>{const b=bots[k],w2=st(k)[0]==="in_progress";b.h.rotation.y=Math.sin(t*.7+i)*.25;b.arms.forEach((a,j)=>a.rotation.x=w2&&!still?Math.sin(t*9+j*3)*.08:0)});R.render(sc,cam)},50);
+}catch(e){$("c").hidden=true;$("src").textContent="Tu navegador no pudo mostrar el 3D. Los estados siguen en los botones."}
+let srv=false;
+const INS="Eres el coordinador. Revisa oficina/cola.json: hay tareas con status \"ready\" y un campo \"request\" escrito por el usuario. Para cada una: entiéndela, divídela si hace falta, delégala en el agente adecuado como subagente, anota el plan en su log y cambia el estado a in_progress o blocked. No fusiones ni toques main. Al final dame un resumen y espera mi aprobación antes de programar.";
+function lista(){const m=d.tasks.filter(t=>t.request).slice(-6).reverse();$("ml").replaceChildren(...m.map(t=>{const p=document.createElement("p");p.style.margin="3px 0";p.textContent=t.id+" ("+t.status+", "+(t.priority==="alta"?"urgente":"normal")+"): "+t.request.slice(0,110);return p}))}
+async function recargar(){const r=await fetch("./cola.json?"+Date.now());load(await r.json())}
+async function enviar(){const texto=$("mt").value.trim();if(!texto){$("ms").textContent="Escribe primero tu mensaje.";return}
+const p={texto,tipo:$("mk").value,prioridad:$("mp").value,rol:$("mr").value};
+if(srv){try{const r=await fetch("./api/mensaje",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});if(!r.ok)throw 0;const x=await r.json();await recargar();$("mt").value="";$("ms").textContent="Enviado ("+x.id+"). Quedó guardado en oficina/cola.json."}catch(e){$("ms").textContent="No se pudo enviar. ¿Sigue corriendo el servidor?"}return}
+const n=d.tasks.filter(t=>t.role===p.rol).length+1,f=new Date().toISOString();
+d.tasks.push({id:p.rol+"-"+String(n).padStart(3,"0"),role:p.rol,title:texto.slice(0,80),criteria:"",status:"ready",branch:"",request:texto,type:p.tipo,priority:p.prioridad,from:"usuario",created:f,log:[f+": mensaje del usuario ("+p.tipo+", "+p.prioridad+")"]});
+paint();lista();$("mt").value="";$("ms").textContent="Anotado solo en esta página. Pulsa Copiar cola.json para guardarlo."}
+async function copiar(t,ok){try{await navigator.clipboard.writeText(t);$("ms").textContent=ok}catch(e){$("mt").value=t;$("ms").textContent="No pude copiar solo: el texto quedó en el cuadro, cópialo desde ahí."}}
+$("me").onclick=enviar;$("mc").onclick=()=>copiar(INS,"Instrucción copiada. Pégala en el chat de Copilot con el agente coordinador.");$("mj").onclick=()=>copiar(JSON.stringify(d,null,2),"cola.json copiado.");
+fetch("./api/estado").then(r=>r.json()).then(x=>{if(!x.ok)throw 0;srv=true;$("md").textContent="Conectado al Codespace: lo que envíes se guarda en cola.json y las luces se actualizan solas.";setInterval(()=>{if(!document.hidden)recargar().catch(()=>{})},8000)}).catch(()=>{});
+$("zin").onclick=()=>zt=cz(zt*.65);$("zout").onclick=()=>zt=cz(zt/.65);$("zall").onclick=()=>{zt=1;ttx=3.5;tty=.6;ttz=0;rot=.55;pi=.66};[["mL",()=>mv(-.9,0)],["mR",()=>mv(.9,0)],["mF",()=>mv(0,.9)],["mB",()=>mv(0,-.9)],["rL",()=>{rot-=.4}],["rR",()=>{rot+=.4}],["pU",()=>{pi=Math.min(1.45,pi+.2)}],["pD",()=>{pi=Math.max(.12,pi-.2)}]].forEach(([i,f])=>$(i).onclick=f);paint();fetch("./cola.json").then(r=>r.json()).then(x=>{load(x);$("src").textContent="Estados leídos de cola.json. Arrastra para girar."}).catch(()=>{});
+</script></body></html>
