@@ -35,7 +35,7 @@ http.createServer(async (q, r) => {
       if (!texto) return json(r, 400, { error: 'mensaje vacío' });
       const tipo = TIPOS.includes(m.tipo) ? m.tipo : 'pedido';
       const prioridad = PRIOS.includes(m.prioridad) ? m.prioridad : 'normal';
-      const role = ROLES.includes(m.rol) ? m.rol : 'OPS';
+      const role = ROLES.includes(m.rol) ? m.rol : 'DIR';
       const cola = JSON.parse(await fs.readFile(COLA, 'utf8'));
       if (!Array.isArray(cola.tasks)) cola.tasks = [];
       const n = cola.tasks.filter(t => t.role === role).length + 1;
