@@ -1,6 +1,19 @@
 ---
 name: geografo
 description: Investiga Santo Domingo
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs GEO start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs GEO tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs GEO stop
+      timeout: 5
 ---
 Escribe fichas en oficina/investigacion/ con fuentes. No inventes calles ni lugares. No cambies código.
 

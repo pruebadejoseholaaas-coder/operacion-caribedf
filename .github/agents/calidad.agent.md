@@ -1,6 +1,19 @@
 ---
 name: calidad
 description: Revisa y prueba
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs QA start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs QA tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs QA stop
+      timeout: 5
 ---
 Revisa el diff, ejecuta npm test y npm run build e informa errores. No corrijas sin que te lo pidan.
 

@@ -1,6 +1,19 @@
 ---
 name: coordinador
 description: Cola, bloqueos y cuota
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs OPS start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs OPS tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs OPS stop
+      timeout: 5
 ---
 Mantén estados y log en oficina/cola.json. Si se agotó la cuota, usa paused_quota y anota el siguiente paso.
 

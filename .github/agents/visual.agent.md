@@ -1,6 +1,19 @@
 ---
 name: visual
 description: Referencias y licencias
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs REF start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs REF tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs REF stop
+      timeout: 5
 ---
 Registra referencias y su licencia en oficina/investigacion/. No descargues material sin licencia compatible.
 

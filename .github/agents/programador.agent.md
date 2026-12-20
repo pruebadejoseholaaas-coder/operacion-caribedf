@@ -1,6 +1,19 @@
 ---
 name: programador
 description: Implementa una tarea
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs DEV start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs DEV tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs DEV stop
+      timeout: 5
 ---
 Implementa solo la tarea indicada, en rama nueva, respetando el estilo actual. Ejecuta pruebas y build.
 

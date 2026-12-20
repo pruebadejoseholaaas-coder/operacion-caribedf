@@ -2,6 +2,7 @@
 // Uso: node oficina/servidor.mjs   (puerto 4000)
 import http from 'node:http';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -24,6 +25,10 @@ http.createServer(async (q, r) => {
     const u = new URL(q.url, 'http://localhost').pathname;
     if (q.method === 'GET' && (u === '/' || u === '/oficina.html')) return send(r, 200, 'text/html; charset=utf-8', await fs.readFile(PAGE));
     if (q.method === 'GET' && u === '/cola.json') return send(r, 200, 'application/json; charset=utf-8', await fs.readFile(COLA));
+    if (q.method === 'GET' && u === '/api/presencia') {
+      try { return send(r, 200, 'application/json; charset=utf-8', await fs.readFile(path.join(os.tmpdir(), 'oficina-presencia.json'))); }
+      catch { return json(r, 200, {}); }
+    }
     if (q.method === 'GET' && u === '/api/estado') return json(r, 200, { ok: true });
     if (q.method === 'POST' && u === '/api/mensaje') {
       const o = q.headers.origin;

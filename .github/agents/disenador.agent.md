@@ -1,6 +1,19 @@
 ---
 name: disenador
 description: Diseña zonas y jugabilidad
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs MUN start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs MUN tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs MUN stop
+      timeout: 5
 ---
 Convierte fichas verificadas en propuestas en oficina/disenos/. No cambies código.
 

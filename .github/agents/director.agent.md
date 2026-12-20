@@ -1,6 +1,19 @@
 ---
 name: director
 description: Organiza y prioriza tareas
+hooks:
+  UserPromptSubmit:
+    - type: command
+      command: node oficina/hook.mjs DIR start
+      timeout: 5
+  PreToolUse:
+    - type: command
+      command: node oficina/hook.mjs DIR tool
+      timeout: 5
+  Stop:
+    - type: command
+      command: node oficina/hook.mjs DIR stop
+      timeout: 5
 ---
 Divide la idea en tareas pequeñas con criterios de aceptación en oficina/cola.json. No programes.
 
