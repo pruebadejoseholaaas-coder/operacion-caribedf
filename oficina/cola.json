@@ -643,6 +643,27 @@
         "Fuente consultada: datos © OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright. Consulta 2026-12-20. Sin cambios de código ni datos del juego.",
         "Siguiente paso: revisión y aceptación del usuario; no iniciar programación sin su aprobación."
       ]
+    },
+    {
+      "id": "MUN-002",
+      "role": "MUN",
+      "title": "Definir el objetivo principal y las acciones existentes por rol",
+      "criteria": "Documento oficina/disenos/objetivo-y-roles.md define un único objetivo principal visible para el jugador y especifica acciones existentes para Programador, Conductor, Planificador e Infiltrado. Cada acción debe verificarse en el juego actual, citar su fuente o ubicación, y distinguir con claridad cualquier rol sin acciones disponibles; no proponer ni implementar mecánicas nuevas.",
+      "status": "review",
+      "branch": "tarea/mun-002",
+      "request": "Define el objetivo principal único que verá el jugador y qué hace cada rol (Programador, Conductor, Planificador, Infiltrado) con acciones que el juego ya tiene. Solo diseño, en un documento oficina/disenos/objetivo-y-roles.md.",
+      "type": "pedido",
+      "priority": "normal",
+      "from": "usuario",
+      "created": "2026-12-21T05:13:33.632Z",
+      "log": [
+        "2026-12-21: pedido registrado por DIR. Rama tarea/mun-002 creada y activa; no se tocó main ni código.",
+        "Plan pendiente de aprobación: inventariar acciones ya implementadas en el juego; formular un solo objetivo principal visible; asignar a cada rol únicamente acciones existentes, con referencias verificables; redactar únicamente oficina/disenos/objetivo-y-roles.md y revisar que no se propongan mecánicas nuevas.",
+        "2026-12-21: usuario aprobó el plan explícitamente. Se delegó investigación/diseño a MUN; alcance exclusivo del documento indicado, sin código y sin tocar main.",
+        "2026-12-21: MUN creó oficina/disenos/objetivo-y-roles.md. Objetivo propuesto: llegar al punto de encuentro existente. Se documentan efectos actuales: marcadores de peatones para Programador, turbo para Conductor, haz/distancia al objetivo para Planificador y ausencia de efecto de rol para Infiltrado; las interacciones comunes se distinguen de habilidades. Fuentes contrastadas en src/main.js y src/missions.js.",
+        "Verificación: npm test (24/24) y npm run build completados correctamente. No se modificó código.",
+        "Siguiente paso: revisión y aceptación del usuario; no fusionar."
+      ]
     }
   ]
 }
