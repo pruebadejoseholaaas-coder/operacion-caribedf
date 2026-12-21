@@ -90,10 +90,19 @@
       "criteria": "Esquema de guardado probado; migración segura; objetivo único; nueva partida limpia todas las capas",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P0",
-      "qa": ["Nueva partida", "Guardar y cargar en calle e interior", "Completar/cancelar misión", "Recargar estados de NPC"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "Nueva partida",
+        "Guardar y cargar en calle e interior",
+        "Completar/cancelar misión",
+        "Recargar estados de NPC"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "SD-001",
@@ -102,10 +111,18 @@
       "criteria": "Metadatos OSM, fuente y licencia conservados; hitos con ubicación o estado no verificado",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["CONS-001"],
+      "dependencies": [
+        "CONS-001"
+      ],
       "priority": "P0",
-      "qa": ["Validar límites y ruta peatonal", "Auditar atribución", "Recorrido manual en escritorio"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "Validar límites y ruta peatonal",
+        "Auditar atribución",
+        "Recorrido manual en escritorio"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "VIDA-001",
@@ -114,10 +131,20 @@
       "criteria": "Clientes, cola, stock, transporte y rutinas se recuperan sin NPC bloqueados ni ventas duplicadas",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["CONS-001", "SD-001"],
+      "dependencies": [
+        "CONS-001",
+        "SD-001"
+      ],
       "priority": "P0",
-      "qa": ["Compra jugador/NPC", "Recarga con cola", "Seguimiento de transporte", "Simulación prolongada"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "Compra jugador/NPC",
+        "Recarga con cola",
+        "Seguimiento de transporte",
+        "Simulación prolongada"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "JUG-001",
@@ -126,10 +153,19 @@
       "criteria": "Roles con efectos medibles; vivienda, inventario y relaciones coherentes; bucle ingreso-gasto sin bloqueo",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["CONS-001", "VIDA-001"],
+      "dependencies": [
+        "CONS-001",
+        "VIDA-001"
+      ],
       "priority": "P1",
-      "qa": ["Usar las cuatro habilidades", "Comprar, comer, dormir y guardar", "Simular ingresos/gastos"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "Usar las cuatro habilidades",
+        "Comprar, comer, dormir y guardar",
+        "Simular ingresos/gastos"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "EXP-001",
@@ -138,10 +174,19 @@
       "criteria": "Contrato de sector, bordes, metadatos y licencia definidos antes de cargar otra zona",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["SD-001", "VIDA-001"],
+      "dependencies": [
+        "SD-001",
+        "VIDA-001"
+      ],
       "priority": "P1",
-      "qa": ["Cruzar bordes", "Recargar por sector", "Perfil de carga y memoria"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "Cruzar bordes",
+        "Recargar por sector",
+        "Perfil de carga y memoria"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "HIST-001",
@@ -150,10 +195,19 @@
       "criteria": "Tutorial completado; capítulo principal con preparación, resolución y consecuencias; sin objetivos ficticios",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["JUG-001", "EXP-001"],
+      "dependencies": [
+        "JUG-001",
+        "EXP-001"
+      ],
       "priority": "P1",
-      "qa": ["Completar misión desde partida nueva", "Cancelar/reintentar", "Comprobación de persistencia"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "Completar misión desde partida nueva",
+        "Cancelar/reintentar",
+        "Comprobación de persistencia"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "LAUNCH-001",
@@ -162,10 +216,25 @@
       "criteria": "Umbrales aprobados; pruebas end-to-end verdes; Android físico probado; licencias completas; 0 bloqueos P0/P1",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["CONS-001", "SD-001", "VIDA-001", "JUG-001", "EXP-001", "HIST-001"],
+      "dependencies": [
+        "CONS-001",
+        "SD-001",
+        "VIDA-001",
+        "JUG-001",
+        "EXP-001",
+        "HIST-001"
+      ],
       "priority": "P0",
-      "qa": ["npm test", "npm run build", "Smoke web", "Smoke Android físico", "Auditoría de licencia"],
-      "log": ["Pendiente de aprobación del plan maestro"]
+      "qa": [
+        "npm test",
+        "npm run build",
+        "Smoke web",
+        "Smoke Android físico",
+        "Auditoría de licencia"
+      ],
+      "log": [
+        "Pendiente de aprobación del plan maestro"
+      ]
     },
     {
       "id": "ARQ-001",
@@ -174,9 +243,15 @@
       "criteria": "Diecinueve tareas únicas registradas desde PLAN_MAESTRO.md, con responsable principal, dependencias, estado y QA; JSON válido; solo oficina/cola.json modificado",
       "status": "review",
       "branch": "plan-maestro-2026-12-17",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P0",
-      "qa": ["Validar JSON y unicidad de IDs", "Comparar alcance con CONS-001/SD-001/VIDA-001/JUG-001/EXP-001/HIST-001/LAUNCH-001", "Confirmar que no se modificó código ni main"],
+      "qa": [
+        "Validar JSON y unicidad de IDs",
+        "Comparar alcance con CONS-001/SD-001/VIDA-001/JUG-001/EXP-001/HIST-001/LAUNCH-001",
+        "Confirmar que no se modificó código ni main"
+      ],
       "log": [
         "2026-12-17: leídos oficina/protocolo.md, PLAN_MAESTRO.md y el estado previo de oficina/cola.json.",
         "2026-12-17: preparados ARQ-002..ARQ-020 como propuestas desglosadas; preservados los registros y logs existentes. No se inició trabajo general ni se usaron APIs pagas.",
@@ -192,10 +267,17 @@
       "criteria": "Inventario reproducible por commit con referencias a módulos, versiones y claves actuales; sin proponer migraciones ni cambiar código",
       "status": "review",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P0",
-      "qa": ["Revisión estática contra package.json, README y puntos de persistencia", "Confirmar fecha/commit y que no se exponen datos de usuario"],
-      "log": ["Propuesta derivada de PLAN_MAESTRO.md; pendiente de aprobación e inicio."]
+      "qa": [
+        "Revisión estática contra package.json, README y puntos de persistencia",
+        "Confirmar fecha/commit y que no se exponen datos de usuario"
+      ],
+      "log": [
+        "Propuesta derivada de PLAN_MAESTRO.md; pendiente de aprobación e inicio."
+      ]
     },
     {
       "id": "ARQ-003",
@@ -204,10 +286,17 @@
       "criteria": "Matriz por commit identifica contradicciones entre versión, README, auditorías y pruebas; propone corrección sin alterar archivos",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["ARQ-002"],
+      "dependencies": [
+        "ARQ-002"
+      ],
       "priority": "P1",
-      "qa": ["Comparar referencias de versión y fechas", "Verificar que evidencia histórica conserva su commit y no se presenta como actual"],
-      "log": ["Propuesta pendiente; depende del inventario ARQ-002."]
+      "qa": [
+        "Comparar referencias de versión y fechas",
+        "Verificar que evidencia histórica conserva su commit y no se presenta como actual"
+      ],
+      "log": [
+        "Propuesta pendiente; depende del inventario ARQ-002."
+      ]
     },
     {
       "id": "ARQ-004",
@@ -216,10 +305,17 @@
       "criteria": "Ruta origen-destino documentada con fuentes compatibles, trazado comprobable y tramos inciertos identificados; no editar datos del juego",
       "status": "blocked",
       "branch": "",
-      "dependencies": ["SD-001"],
+      "dependencies": [
+        "SD-001"
+      ],
       "priority": "P0",
-      "qa": ["Revisar continuidad del grafo y accesibilidad peatonal", "Registrar fuente/licencia y clasificar lo no verificado"],
-      "log": ["Propuesta de investigación; bloqueada hasta disponer de datos/hitos consolidados por SD-001."]
+      "qa": [
+        "Revisar continuidad del grafo y accesibilidad peatonal",
+        "Registrar fuente/licencia y clasificar lo no verificado"
+      ],
+      "log": [
+        "Propuesta de investigación; bloqueada hasta disponer de datos/hitos consolidados por SD-001."
+      ]
     },
     {
       "id": "ARQ-005",
@@ -228,10 +324,17 @@
       "criteria": "Ficha define interacción, duración, límites, accesibilidad y resultado observable para sentarse, conversar y un evento; sin implementar",
       "status": "review",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P1",
-      "qa": ["Revisión de coherencia con zonas existentes", "Confirmar que actividades no bloquean misión ni movilidad"],
-      "log": ["Propuesta de diseño pendiente de revisión."]
+      "qa": [
+        "Revisión de coherencia con zonas existentes",
+        "Confirmar que actividades no bloquean misión ni movilidad"
+      ],
+      "log": [
+        "Propuesta de diseño pendiente de revisión."
+      ]
     },
     {
       "id": "ARQ-006",
@@ -240,10 +343,17 @@
       "criteria": "Matriz de eventos, horario, condición climática, cambios de actividad y recuperación; sin crear contenido ni código",
       "status": "review",
       "branch": "",
-      "dependencies": ["ARQ-005"],
+      "dependencies": [
+        "ARQ-005"
+      ],
       "priority": "P1",
-      "qa": ["Revisar cobertura de horarios y climas", "Confirmar que cada evento permite salida y no bloquea objetivos"],
-      "log": ["Propuesta de diseño pendiente; depende de criterios de actividad de plaza."]
+      "qa": [
+        "Revisar cobertura de horarios y climas",
+        "Confirmar que cada evento permite salida y no bloquea objetivos"
+      ],
+      "log": [
+        "Propuesta de diseño pendiente; depende de criterios de actividad de plaza."
+      ]
     },
     {
       "id": "ARQ-007",
@@ -252,10 +362,17 @@
       "criteria": "Informe reproducible delimita condiciones de LOD/alcance y posibles regresiones de pasajeros; no declara un fallo corregido sin prueba",
       "status": "blocked",
       "branch": "",
-      "dependencies": ["VIDA-001"],
+      "dependencies": [
+        "VIDA-001"
+      ],
       "priority": "P1",
-      "qa": ["Registrar navegador, commit y pasos", "Seguir NPC cerca y fuera de alcance y contrastar pasajeros en transporte"],
-      "log": ["Propuesta de investigación; bloqueada hasta estabilizar las rutinas y transporte de VIDA-001."]
+      "qa": [
+        "Registrar navegador, commit y pasos",
+        "Seguir NPC cerca y fuera de alcance y contrastar pasajeros en transporte"
+      ],
+      "log": [
+        "Propuesta de investigación; bloqueada hasta estabilizar las rutinas y transporte de VIDA-001."
+      ]
     },
     {
       "id": "ARQ-008",
@@ -264,10 +381,17 @@
       "criteria": "Casos de entrada, salida, límites y restauración de posición documentados para interiores existentes; sin cambiar mecánicas",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["JUG-001"],
+      "dependencies": [
+        "JUG-001"
+      ],
       "priority": "P1",
-      "qa": ["Cubrir cada tipo de interior existente", "Incluir recarga, salida y posiciones inválidas como casos negativos"],
-      "log": ["Propuesta de QA; pendiente del alcance de sistemas del jugador JUG-001."]
+      "qa": [
+        "Cubrir cada tipo de interior existente",
+        "Incluir recarga, salida y posiciones inválidas como casos negativos"
+      ],
+      "log": [
+        "Propuesta de QA; pendiente del alcance de sistemas del jugador JUG-001."
+      ]
     },
     {
       "id": "ARQ-009",
@@ -276,10 +400,17 @@
       "criteria": "Especificación separa nivel, activación y beneficio de confianza; define persistencia esperada y límites sin duplicar la progresión de JUG-001",
       "status": "review",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P1",
-      "qa": ["Revisión de claridad y medibilidad", "Confirmar que no promete efectos aún no implementados"],
-      "log": ["Propuesta de diseño pendiente de revisión."]
+      "qa": [
+        "Revisión de claridad y medibilidad",
+        "Confirmar que no promete efectos aún no implementados"
+      ],
+      "log": [
+        "Propuesta de diseño pendiente de revisión."
+      ]
     },
     {
       "id": "ARQ-010",
@@ -288,10 +419,17 @@
       "criteria": "Matriz de decisión compara costo, tiempo y ruta con saldo suficiente/insuficiente; no modifica tarifas ni transporte",
       "status": "review",
       "branch": "",
-      "dependencies": ["VIDA-001"],
+      "dependencies": [
+        "VIDA-001"
+      ],
       "priority": "P2",
-      "qa": ["Revisar opciones visibles y estados de fondos", "Verificar coherencia con transporte actualmente disponible"],
-      "log": ["Propuesta de investigación pendiente; requiere referencia del sistema actual VIDA-001."]
+      "qa": [
+        "Revisar opciones visibles y estados de fondos",
+        "Verificar coherencia con transporte actualmente disponible"
+      ],
+      "log": [
+        "Propuesta de investigación pendiente; requiere referencia del sistema actual VIDA-001."
+      ]
     },
     {
       "id": "ARQ-011",
@@ -300,10 +438,17 @@
       "criteria": "Definiciones y casos de prueba distinguen compras del jugador, ciudadanos y visitantes sin alterar caja, stock ni estadísticas",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["VIDA-001"],
+      "dependencies": [
+        "VIDA-001"
+      ],
       "priority": "P1",
-      "qa": ["Verificar categorías mutuamente comprensibles", "Definir aserciones de concurrencia y ausencia de doble conteo"],
-      "log": ["Propuesta de QA desglosada; pendiente de integración estable de VIDA-001."]
+      "qa": [
+        "Verificar categorías mutuamente comprensibles",
+        "Definir aserciones de concurrencia y ausencia de doble conteo"
+      ],
+      "log": [
+        "Propuesta de QA desglosada; pendiente de integración estable de VIDA-001."
+      ]
     },
     {
       "id": "ARQ-012",
@@ -312,10 +457,17 @@
       "criteria": "Ficha compara alternativas contiguas con fuente, licencia, metadatos, conectividad y riesgos; no descarga ni incorpora datos",
       "status": "review",
       "branch": "",
-      "dependencies": ["SD-001"],
+      "dependencies": [
+        "SD-001"
+      ],
       "priority": "P2",
-      "qa": ["Revisar procedencia y licencia de cada fuente", "Marcar explícitamente las ubicaciones no verificadas"],
-      "log": ["Propuesta de investigación pendiente de revisión de SD-001."]
+      "qa": [
+        "Revisar procedencia y licencia de cada fuente",
+        "Marcar explícitamente las ubicaciones no verificadas"
+      ],
+      "log": [
+        "Propuesta de investigación pendiente de revisión de SD-001."
+      ]
     },
     {
       "id": "ARQ-013",
@@ -324,10 +476,17 @@
       "criteria": "Flujo de inicio, avance, cancelación, repetición y salida descrito sin bloquear objetivos esenciales ni otorgar recompensas duplicadas",
       "status": "review",
       "branch": "",
-      "dependencies": ["ARQ-006"],
+      "dependencies": [
+        "ARQ-006"
+      ],
       "priority": "P2",
-      "qa": ["Revisión de transiciones y cancelación", "Comprobar compatibilidad conceptual con misión y rutinas"],
-      "log": ["Propuesta de diseño pendiente; depende de la especificación de eventos ARQ-006."]
+      "qa": [
+        "Revisión de transiciones y cancelación",
+        "Comprobar compatibilidad conceptual con misión y rutinas"
+      ],
+      "log": [
+        "Propuesta de diseño pendiente; depende de la especificación de eventos ARQ-006."
+      ]
     },
     {
       "id": "ARQ-014",
@@ -336,10 +495,17 @@
       "criteria": "Esquema propuesto declara fuente, licencia, límites, vecinos y servicios; no carga ni crea un sector",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["EXP-001"],
+      "dependencies": [
+        "EXP-001"
+      ],
       "priority": "P1",
-      "qa": ["Validar esquema con dos sectores ficticios", "Comprobar que límites y vecinos no quedan implícitos"],
-      "log": ["Propuesta de desglose de EXP-001; pendiente de aprobación del plan y contrato de sector."]
+      "qa": [
+        "Validar esquema con dos sectores ficticios",
+        "Comprobar que límites y vecinos no quedan implícitos"
+      ],
+      "log": [
+        "Propuesta de desglose de EXP-001; pendiente de aprobación del plan y contrato de sector."
+      ]
     },
     {
       "id": "ARQ-015",
@@ -348,10 +514,18 @@
       "criteria": "Plan de prueba cubre cruces de borde, carga/descarga, continuidad de estado y recuperación sin afirmar validación de rendimiento real",
       "status": "blocked",
       "branch": "",
-      "dependencies": ["ARQ-014", "EXP-001"],
+      "dependencies": [
+        "ARQ-014",
+        "EXP-001"
+      ],
       "priority": "P1",
-      "qa": ["Incluir recorrido de ida/vuelta y recarga en frontera", "Separar resultados simulados de pruebas en dispositivo"],
-      "log": ["Propuesta de QA; bloqueada hasta aprobar el contrato de sector y EXP-001."]
+      "qa": [
+        "Incluir recorrido de ida/vuelta y recarga en frontera",
+        "Separar resultados simulados de pruebas en dispositivo"
+      ],
+      "log": [
+        "Propuesta de QA; bloqueada hasta aprobar el contrato de sector y EXP-001."
+      ]
     },
     {
       "id": "ARQ-016",
@@ -360,10 +534,17 @@
       "criteria": "Matriz propone dispositivos objetivo, FPS, memoria, carga y batería con evidencia disponible; declara bloqueos por falta de hardware",
       "status": "review",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P0",
-      "qa": ["Distinguir objetivos propuestos de mediciones", "No usar servicios pagos ni afirmar resultados de Android físico no ejecutados"],
-      "log": ["Propuesta de investigación para revisión; no se han realizado mediciones en dispositivo."]
+      "qa": [
+        "Distinguir objetivos propuestos de mediciones",
+        "No usar servicios pagos ni afirmar resultados de Android físico no ejecutados"
+      ],
+      "log": [
+        "Propuesta de investigación para revisión; no se han realizado mediciones en dispositivo."
+      ]
     },
     {
       "id": "ARQ-017",
@@ -372,10 +553,18 @@
       "criteria": "Plan especifica arranque, misión base, guardado/recarga, commit y artefactos de evidencia requeridos; sin configurar CI",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["CONS-001", "HIST-001"],
+      "dependencies": [
+        "CONS-001",
+        "HIST-001"
+      ],
       "priority": "P0",
-      "qa": ["Revisión de casos y resultados verificables", "Asegurar que pruebas automatizadas no se confunden con smoke Android"],
-      "log": ["Propuesta de QA desglosada; depende de persistencia y flujo de misión."]
+      "qa": [
+        "Revisión de casos y resultados verificables",
+        "Asegurar que pruebas automatizadas no se confunden con smoke Android"
+      ],
+      "log": [
+        "Propuesta de QA desglosada; depende de persistencia y flujo de misión."
+      ]
     },
     {
       "id": "ARQ-018",
@@ -384,10 +573,17 @@
       "criteria": "Registro por recurso incluye autor, URL, licencia y modificaciones; los recursos sin evidencia quedan excluidos, sin descargar ni reutilizar material",
       "status": "backlog",
       "branch": "",
-      "dependencies": ["LAUNCH-001"],
+      "dependencies": [
+        "LAUNCH-001"
+      ],
       "priority": "P0",
-      "qa": ["Auditoría de procedencia y permisos", "Confirmar que atribución y restricciones están visibles en CREDITS.md"],
-      "log": ["Propuesta de investigación; pendiente del inventario de lanzamiento LAUNCH-001."]
+      "qa": [
+        "Auditoría de procedencia y permisos",
+        "Confirmar que atribución y restricciones están visibles en CREDITS.md"
+      ],
+      "log": [
+        "Propuesta de investigación; pendiente del inventario de lanzamiento LAUNCH-001."
+      ]
     },
     {
       "id": "ARQ-019",
@@ -396,10 +592,17 @@
       "criteria": "Plantilla registra commit, rama, pruebas, navegador/dispositivo, cuota observada, bloqueos y siguiente paso; no altera el proceso de publicación",
       "status": "review",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P1",
-      "qa": ["Comparar cada campo con oficina/protocolo.md", "Probar la plantilla con un ejemplo sin credenciales ni datos sensibles"],
-      "log": ["Propuesta operativa pendiente de revisión."]
+      "qa": [
+        "Comparar cada campo con oficina/protocolo.md",
+        "Probar la plantilla con un ejemplo sin credenciales ni datos sensibles"
+      ],
+      "log": [
+        "Propuesta operativa pendiente de revisión."
+      ]
     },
     {
       "id": "ARQ-020",
@@ -408,10 +611,38 @@
       "criteria": "Mapa por sistema identifica objetivos de misión, trabajo y marcador principal, con estados y conflictos reproducibles; no diseña ni implementa la unificación de CONS-001",
       "status": "review",
       "branch": "",
-      "dependencies": ["DIR-003"],
+      "dependencies": [
+        "DIR-003"
+      ],
       "priority": "P0",
-      "qa": ["Reproducir aceptación, avance, finalización y recarga", "Citar archivo/estado observado y separar hechos de hipótesis"],
-      "log": ["Propuesta de investigación pendiente de revisión; alcance limitado al diagnóstico previo, sin duplicar la consolidación CONS-001."]
+      "qa": [
+        "Reproducir aceptación, avance, finalización y recarga",
+        "Citar archivo/estado observado y separar hechos de hipótesis"
+      ],
+      "log": [
+        "Propuesta de investigación pendiente de revisión; alcance limitado al diagnóstico previo, sin duplicar la consolidación CONS-001."
+      ]
+    },
+    {
+      "id": "DIR-002",
+      "role": "GEO",
+      "title": "Validar límites del mapa y coordenadas de cinco hitos de la Zona Colonial",
+      "criteria": "Documentar el recuadro geográfico del juego y buscar un límite OSM inequívoco de la Zona Colonial, dejando explícito si no se identifica; verificar por separado Calle El Conde, Calle Las Damas, Parque Colón, Fortaleza Ozama y Alcázar de Colón con coordenadas decimales y enlaces/identificadores OSM. Registrar consulta, atribución/licencia y toda incertidumbre; investigación únicamente, sin modificar código ni datos del juego.",
+      "status": "review",
+      "branch": "tarea/geo-002",
+      "request": "Valida los límites del mapa y las coordenadas de los cinco hitos de la Zona Colonial, usando OpenStreetMap. Solo investigación, sin tocar código.",
+      "type": "pedido",
+      "priority": "normal",
+      "from": "usuario",
+      "created": "2026-12-20T20:57:18.147Z",
+      "log": [
+        "2026-12-20T20:57:18.147Z: mensaje del usuario (pedido, normal).",
+        "2026-12-20: plan DIR: asignar a GEO en la rama tarea/geo-002 creada desde oficina-copilot; verificar el recuadro actual y los cinco lugares de la ficha previa contra OpenStreetMap, registrar enlaces/IDs, coordenadas, fecha, atribución/licencia e incertidumbres; no editar código ni datos cartográficos.",
+        "2026-12-20: GEO consultó OSM/Nominatim. Bbox por defecto del generador: sur 18.4690, oeste -69.8895, norte 18.4800, este -69.8800; centro 18.4745, -69.88475. world.json confirma el centro, no guarda el bbox. No se identificó un polígono OSM inequívoco de límite de Zona Colonial; el bounding box devuelto para node/308687875 es de geocodificación, no un límite administrativo o patrimonial.",
+        "Puntos representativos OSM (lat, lon): Calle El Conde way/28106566 (18.4728819, -69.8870438); Calle Las Damas way/207369953 (18.4740342, -69.8827362); Parque Colón way/28101419 (18.4734258, -69.8840166); Fortaleza Ozama way/178352482 (18.4723314, -69.8818546); Alcázar de Colón way/221169027 (18.4774229, -69.8827129). Los puntos quedan dentro del bbox; calles representadas por tramos y puntos no equivalen a accesos ni levantamientos topográficos.",
+        "Fuente consultada: datos © OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright. Consulta 2026-12-20. Sin cambios de código ni datos del juego.",
+        "Siguiente paso: revisión y aceptación del usuario; no iniciar programación sin su aprobación."
+      ]
     }
   ]
 }
