@@ -20,7 +20,7 @@ body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:13px syste
 const A=[["DIR","Ramón",0xe9a82f,-4.5,-4.2],["GEO","Yomaira",0x3f9d5a,-1.2,-4.2],["REF","Luisa",0xd9588a,1.2,-4.2],["MUN","Taíno",0x8a6bd1,4.2,-4.2],["DEV","Neno",0x2f7fd0,1.4,2.6],["QA","Mirta",0xe0603f,4.8,2.6],["OPS","Chichí",0x12998a,-3.5,2.3]];
 const ROL={DIR:"Director",GEO:"Investigador geográfico",REF:"Investigador visual",MUN:"Diseñador del mundo",DEV:"Programador",QA:"Control de calidad",OPS:"Coordinador"};
 const S=[["in_progress","Trabajando",0x3fbf6b],["review","En revisión",0xe9a82f],["paused_quota","Pausa por cuota",0x8c8c99],["blocked","Bloqueado",0xe04b4b],["ready","Con tarea lista",0x4a9be0]];
-const $=i=>document.getElementById(i);let d={tasks:[]},bots={},pres={},sigue=null;let zm=1,zt=1,tx=3.5,ty=.6,tz=0,ttx=3.5,tty=.6,ttz=0;const cz=v=>Math.max(.06,Math.min(1.1,v));let rot=.55,pi=.66,dy=0,pan=false;const mv=(r,f)=>{ttx=Math.max(-6,Math.min(13,ttx+Math.cos(rot)*r-Math.sin(rot)*f));ttz=Math.max(-5.5,Math.min(5.8,ttz-Math.sin(rot)*r-Math.cos(rot)*f))};
+const $=i=>document.getElementById(i);let d={tasks:[]},bots={},pres={},sigue=null,vent=null,ch=null,proxCh=0,fiesta=0,proxF=0,luces=[],bocinas=[],bola=null;let zm=1.35,zt=1.35,tx=10,ty=.6,tz=0,ttx=10,tty=.6,ttz=0;const cz=v=>Math.max(.06,Math.min(1.7,v));let rot=.55,pi=.66,dy=0,pan=false;const mv=(r,f)=>{ttx=Math.max(-6,Math.min(26,ttx+Math.cos(rot)*r-Math.sin(rot)*f));ttz=Math.max(-5.5,Math.min(5.8,ttz-Math.sin(rot)*r-Math.cos(rot)*f))};
 const st=k=>S.find(s=>d.tasks.some(t=>t.role===k&&t.status===s[0]))||["","Libre",0x99aaaa];
 function show(k){const a=A.find(a=>a[0]===k),m=d.tasks.filter(t=>t.role===k);if(bots[k]){const p=bots[k].g.position;ttx=p.x;ttz=p.z;tty=1.5;zt=.2}$("info").textContent=a[1]+", "+ROL[k].toLowerCase()+" ("+st(k)[1]+"): "+(m.map(t=>t.id+" "+(t.title||"")+" ["+t.status+"]").join(" · ")||"sin tareas anotadas.")}
 function paint(){$("bk").replaceChildren(...A.map(a=>{const b=document.createElement("button");b.textContent=a[1]+" ("+ROL[a[0]]+"): "+st(a[0])[1];b.onclick=()=>show(a[0]);if(bots[a[0]])bots[a[0]].lamp.material.color.setHex(st(a[0])[2]);return b}))}
@@ -72,6 +72,11 @@ for(const [a,b] of[[-.95,0],[.95,0],[0,-.95],[0,.95]]){add(world,Y(.2,.2,.45),0x
 add(world,B(.9,1.8,.8),0xdfe7ea,13,.9,1.6);add(world,B(.06,.9,.5),0xb8c4c8,12.57,1.2,1.6);add(world,B(.9,.05,.8),0x8c98a0,13,1.2,1.6);
 add(world,Y(.3,.22,.5),0xb5653a,8,.25,4.9);for(let i=0;i<5;i++){const l=add(world,B(.12,.03,1),0x2f9e58,8,1,4.9);l.rotation.set(-.5,i*1.25,0,"YXZ");l.translateZ(.4)}
 add(world,Y(.2,.17,.4),0x3a4a50,8,.2,-.4);
+for(const x of[-4.5,0,4.9]){add(world,B(1.1,.32,.28),0xf4f6f6,x,2.4,-5.83);add(world,B(.9,.03,.02),0xb8c4c8,x,2.3,-5.68);add(world,Sp(.025),glow(0x3fbf6b),x+.45,2.46,-5.68)}
+add(world,B(.45,.55,.3),0x26343a,-6.2,.28,.8);add(world,Sp(.03),glow(0x3fbf6b),-6.05,.5,.97);
+add(world,Y(.1,.1,.55),0xd62828,-6.2,.3,-.3);add(world,Y(.04,.04,.12),0x222222,-6.2,.62,-.3);
+[[0x1f4fa8,6.5,1.9],[0xf2c14e,6.9,1.5]].forEach(([c,x,y])=>{const p=add(world,new THREE.ConeGeometry(.15,.7,3),c,x,y,-5.84);p.rotation.z=Math.PI/2});
+{const f=new THREE.Group();f.position.set(1,0,5.2);world.add(f);add(f,Y(.25,.3,.06),0x333a3d,0,.03,0);add(f,Y(.03,.03,1.1),0x8c98a0,0,.58,0);vent=new THREE.Group();vent.position.set(0,1.2,.1);f.add(vent);for(let i=0;i<3;i++){const a=add(vent,B(.1,.5,.02),0xdfe7ea,-Math.sin(i*2.094)*.25,Math.cos(i*2.094)*.25,0);a.rotation.z=i*2.094}add(f,T(.32,.015),0x8c98a0,0,1.2,.12)}
 const frostM=new THREE.MeshPhongMaterial({color:0xe6f6f3,transparent:true,opacity:.7,shininess:40});
 const lint=(x,z,v)=>add(world,v?B(.1,.12,1.5):B(1.5,.12,.1),0x8c98a0,x,2.15,z);
 const wV=(x,a,b,gap,m)=>{const g=(p,q)=>{if(q-p>.05)add(world,B(.06,2.2,q-p),m,x,1.1,(p+q)/2)};if(gap==null)g(a,b);else{g(a,gap-.7);g(gap+.7,b);lint(x,gap,1)}};
@@ -85,7 +90,32 @@ add(world,B(3.4,.14,1.3),0x4a2f1c,-3.5,.88,3);for(const x of[-4.9,-2.1])add(worl
 add(world,B(.9,1.1,.15),0x1d1d22,-3.5,1,1.75);add(world,B(.5,.08,.15),0xe0b64a,-3.5,.97,3.45);
 add(world,Y(.03,.03,.3),0xe0b64a,-2.3,1.05,3);add(world,Sp(.17),0x2f7fd0,-2.3,1.3,3);add(world,Y(.1,.06,.25),0xe0b64a,-4.7,1.05,3.2);
 add(world,B(.5,2.1,1.8),0x5a3a22,-6.1,1.05,1.9);[0xe9a82f,0x2f7fd0,0xd9588a,0x3f9d5a].forEach((c,i)=>{add(world,B(.3,.18,.16),c,-5.8,.5+Math.floor(i/2)*.8,1.4+(i%2)*.6)});
-add(world,B(.9,.5,2),0x1d1d22,-1.1,.28,4.6);add(world,B(.2,.8,2),0x1d1d22,-.78,.7,4.6);add(world,B(.8,.06,.6),0xb9824c,-2,.4,4.6);add(world,Y(.08,.07,.12,10),0xf4efe2,-2,.47,4.6);
+add(world,B(.9,.5,2),0x1d1d22,-1.1,.28,4.6);add(world,B(.2,.8,2),0x1d1d22,-.78,.7,4.6);add(world,B(.8,.06,.6),0xb9824c,-2,.4,4.6);add(world,Y(.08,.07,.12,10),0xf4efe2,-2,.47,4.6);add(world,B(13.5,.3,12),0xe8cf98,20.25,-.15,0);add(world,B(13.5,2.6,.2),0x2f8f91,20.25,1.3,-6);add(world,B(6,.02,5.4),0xece6d6,16.5,.011,-3.3);
+wV(19.5,-6,6,.75,glassM);sign("Cocina",16.5,2.9,-5.8);sign("Salón de fiesta",23.5,2.9,-5.8);
+add(world,B(5.2,.9,.7),0xe8e2d4,16.5,.45,-5.6);add(world,B(5.4,.06,.8),0x2e3438,16.5,.93,-5.6);add(world,B(5.6,.9,.04),0xf2efe6,16.5,1.4,-5.93);add(world,B(5,.7,.4),0xb9824c,16.5,2,-5.75);
+for(let i=0;i<5;i++)add(world,B(.02,.2,.02),0x333333,14.3+i,1.85,-5.54);
+add(world,B(.8,.03,.5),0xc3ccd0,15.5,.96,-5.55);add(world,Y(.03,.03,.3),0xc3ccd0,15.5,1.12,-5.85);add(world,B(.8,.05,.6),0x15191b,17.3,.97,-5.55);add(world,Y(.17,.17,.2),0xb8c4c8,17.1,1.1,-5.5);
+add(world,Y(.07,.09,.22),0xb8c4c8,14.6,1.07,-5.55);add(world,Y(.05,.07,.1),0xb8c4c8,14.6,1.23,-5.55);add(world,B(.12,.03,.03),0x222222,14.72,1.2,-5.55);
+add(world,B(.03,.4,.03),0x6b4a2a,14.05,1.13,-5.55);add(world,new THREE.ConeGeometry(.06,.2,8),0xe9dcc0,14.05,1.3,-5.55);
+[[14.9,0xf4efe2],[15.0,0xd9588a],[14.3,0x2f7fd0]].forEach(([x,c])=>add(world,Y(.045,.04,.09,10),c,x,1,-5.3));add(world,Y(.07,.07,.3),0xd62828,16.2,1.1,-5.6);
+add(world,B(.5,.3,.4),0xdfe7ea,18.3,1.1,-5.55);add(world,B(.3,.2,.01),0x1b2a2f,18.25,1.1,-5.34);
+add(world,B(.95,1.9,.8),0xdfe7ea,19,.95,-5.5);add(world,B(.03,.5,.03),0x8c98a0,18.55,1.1,-5.08);add(world,B(.03,.5,.03),0x8c98a0,18.55,.6,-5.08);add(world,B(.1,.1,.01),0xe9a82f,19.1,1.4,-5.09);
+add(world,B(3,.9,.9),0xb9824c,16.5,.45,-3.2);add(world,B(3.2,.06,1.1),0xf4efe2,16.5,.93,-3.2);[15.5,16.5,17.5].forEach(x=>{add(world,Y(.22,.22,.06),0x26343a,x,.6,-2.4);add(world,Y(.03,.03,.6),0x8c98a0,x,.3,-2.4)});
+add(world,Y(.16,.1,.08),0xf4efe2,16.2,1.0,-3.1);add(world,Sp(.08),0xe9a82f,16.1,1.1,-3.1);add(world,Sp(.08),0xe05a2f,16.3,1.1,-3.15);add(world,B(.3,.05,.06),0x3f9d5a,16.9,.98,-3.2);
+add(world,Y(.2,.17,.4),0x3a4a50,13.9,.2,-.9);add(world,Y(.3,.22,.5),0xb5653a,19,.25,-1);for(let i=0;i<5;i++){const l=add(world,B(.12,.03,1),0x2f9e58,19,1,-1);l.rotation.set(-.5,i*1.25,0,"YXZ");l.translateZ(.4)}
+add(world,B(.06,.5,.5),0xf4efe2,19.45,2,-3);
+for(let i=0;i<5;i++)for(let j=0;j<6;j++){const m=new THREE.MeshBasicMaterial({color:0x223355});luces.push(m);add(world,B(1.25,.03,1.25),m,21.4+i*1.3,.02,-3.9+j*1.3)}
+add(world,B(3,.9,.8),0x26343a,24,.45,-5.3);[23.4,24.6].forEach(x=>add(world,Y(.3,.3,.04,18),0x111111,x,.95,-5.3));add(world,B(.5,.03,.35),0xb8c4c8,24,.93,-5.1);
+[21.4,26.6].forEach(x=>{add(world,B(1,1.7,.8),0x15191b,x,.85,-5.4);[.5,1.2].forEach(y=>{const w=add(world,Y(y>1?.15:.3,y>1?.15:.3,.05,18),0x555a5e,x,y,-4.98);w.rotation.x=Math.PI/2;bocinas.push(w)})});
+add(world,B(7,.1,.1),0x8c98a0,24,2.45,-2.2);add(world,B(7,.1,.1),0x8c98a0,24,2.45,2.2);
+for(let i=0;i<8;i++){const m=new THREE.MeshBasicMaterial({color:0xffffff});luces.push(m);add(world,Sp(.14),m,20.8+i*.9,2.35,i%2?2.2:-2.2)}
+for(let i=0;i<13;i++){const m=new THREE.MeshBasicMaterial({color:0xffd35a});luces.push(m);add(world,Sp(.06),m,20.5+i*.5,2.2+Math.sin(i)*.05,-5.8)}
+bola=add(world,Sp(.4),new THREE.MeshPhongMaterial({color:0xdddddd,shininess:150}),24,2.2,0);add(world,Y(.01,.01,.4),0x888888,24,2.6,0);
+[0x1f4fa8,0xc8202f,0xffffff,0x1f4fa8,0xc8202f,0xffffff,0x1f4fa8].forEach((c,i)=>{const p=add(world,new THREE.ConeGeometry(.12,.3,3),c,20.7+i*.9,2.05,-3.2+i*.1);p.rotation.x=Math.PI});
+[[0xe0603f,20.6,.9,5.4],[0x2f7fd0,20.6,.9,5.7],[0xf2c14e,26.7,.9,5.5],[0xd9588a,26.7,.9,5.8]].forEach(([c,x,y,z])=>{add(world,Sp(.22),c,x,1.4+y*.3,z);add(world,Y(.005,.005,1.2),0xdddddd,x,.7,z)});
+add(world,B(1.6,.08,.8),0xb9824c,25.6,.45,5.2);[[0xe9c14f,25.2],[0xf4efe2,25.6],[0x8a5a32,26]].forEach(([c,x])=>add(world,Y(.17,.17,.03,14),c,x,.52,5.2));
+const tb=add(world,Y(.28,.28,.34,16),0x8a5a32,19.55,1.3,3.5);tb.rotation.z=Math.PI/2;add(world,Y(.06,.06,.55,10),0xb8c4c8,19.5,1.6,2.6);
+
 
 
 for(const [k,n,c,x,z] of A){const g=new THREE.Group();g.position.set(x,0,z);g.userData.k=k;world.add(g);const dark=0x26343a,metal=0xb8c4c8;
@@ -96,7 +126,7 @@ add(g,Y(.09,.08,.14,10),0xf4efe2,.85,.97,.5);add(g,Y(.075,.075,.02,10),0x5a3a22,
 add(g,Y(.1,.12,.04),dark,-.88,.93,.4);add(g,Y(.012,.012,.5),metal,-.88,1.17,.4).rotation.z=.4;add(g,new THREE.ConeGeometry(.1,.14,10),0xffd35a,-.78,1.4,.4);
 add(g,Y(.05,.05,.12),0x2f7fd0,.2,.97,.9);add(g,B(.1,.1,.01),0xffd35a,.95,1.35,.88);
 const bot=new THREE.Group();bot.position.z=-.2;g.add(bot);
-add(bot,B(.7,.7,.45),c,0,1,0);add(bot,B(.42,.32,.03),dark,0,1.08,.24);
+add(bot,B(.7,.7,.45),c,0,1,0);const legs=[-.15,.15].map(x=>{const p=new THREE.Group();p.position.set(x,.65,0);bot.add(p);add(p,Y(.09,.08,.55),dark,0,-.28,0);add(p,B(.16,.07,.26),metal,0,-.58,.05);return p});add(bot,B(.92,.14,.4),dark,0,1.4,0);add(bot,B(.15,.2,.02),0xffffff,.2,.9,.245);add(bot,B(.15,.05,.02),c,.2,.98,.25);add(bot,B(.42,.32,.03),dark,0,1.08,.24);
 [0x7dffb0,0xffd35a,0xff6b6b].forEach((v,i)=>add(bot,Sp(.035),glow(v),-.12+i*.12,1.15,.26));
 for(let i=0;i<3;i++)add(bot,B(.3,.025,.02),metal,0,.82-i*.06,.235);
 for(const s of[-.29,.29])for(const y of[.72,1.28])add(bot,Sp(.028),metal,s,y,.23);
@@ -104,7 +134,7 @@ add(bot,Y(.11,.14,.16),metal,0,1.43,0);for(let i=0;i<2;i++)add(bot,T(.13,.02),da
 const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.45,1.25,0);bot.add(a);add(a,Sp(.12),metal,0,0,0);add(a,Y(.065,.065,.36),dark,0,-.18,.04);add(a,Sp(.085),c,0,-.36,.07);add(a,Y(.055,.07,.42),metal,0,-.33,.3).rotation.x=1.42;for(const f of[-.05,.05])add(a,B(.035,.035,.14),dark,f,-.3,.56);return a});
 const h=new THREE.Group();h.position.y=1.8;bot.add(h);const boxy={DEV:1,REF:1,QA:1}[k];
 add(h,boxy?B(.75,.55,.5):Sp(.36),c,0,0,0);add(h,B(.52,.22,.1),dark,0,0,boxy?.23:.31);
-for(const s of[-.13,.13])add(h,Sp(.055),glow(0x8ff5ff),s,0,boxy?.29:.36);
+{const zf=boxy?.29:.36;h.userData.eyes=[-.13,.13].map(x=>add(h,Sp(.055),glow(0x8ff5ff),x,0,zf));[-.13,.13].forEach(x=>add(h,B(.11,.025,.02),dark,x,.11,zf));h.userData.mouth=add(h,B(.2,.03,.02),glow(0x8ff5ff),0,-.12,zf-.03)}
 for(const s of[-.39,.39]){add(h,Y(.1,.1,.09),metal,s,0,0).rotation.z=1.57}
 if(k==="DIR"){add(h,Y(.5,.5,.05),0xe8cf8a,0,.3,0);add(h,Y(.24,.3,.22),0xe8cf8a,0,.42,0)}
 if(k==="GEO"){add(h,T(.52,.02),metal,0,.02,0).rotation.x=1.3;add(h,Sp(.07),glow(0xffffff),.5,.1,0);add(h,Y(.18,.04,.08),metal,0,.45,0)}
@@ -117,8 +147,8 @@ add(h,Y(.012,.012,.25),metal,-.2,.43,-.1);const lamp=add(h,Sp(.07),glow(0x99aaaa
 {const cv=document.createElement("canvas");cv.width=320;cv.height=150;const tex=new THREE.CanvasTexture(cv);
 const pintar=(txt,col)=>{const x2=cv.getContext("2d");x2.clearRect(0,0,320,150);x2.fillStyle="rgba(255,255,255,.93)";x2.fillRect(4,4,312,142);x2.textAlign="center";x2.fillStyle="#12302c";x2.font="bold 44px system-ui,sans-serif";x2.fillText(n,160,50);x2.fillStyle="#"+c.toString(16).padStart(6,"0");x2.fillRect(80,60,160,3);x2.fillStyle="#12302c";x2.font="26px system-ui,sans-serif";x2.fillText(ROL[k],160,92);x2.fillStyle=col;x2.font="bold 24px system-ui,sans-serif";x2.fillText(txt,160,130);tex.needsUpdate=true};
 pintar("Libre","#667");g.userData.pintar=pintar;
-const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));sp.scale.set(2.1,.98,1);sp.position.set(0,3.5,0);g.add(sp)}
-const ring=add(g,T(1.15,.04),glow(0x3fbf6b),0,.05,.3);ring.rotation.x=Math.PI/2;ring.visible=false;bots[k]={g,h,arms,lamp,ring,pintar:g.userData.pintar}}
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex}));sp.scale.set(2.1,.98,1);sp.position.set(0,3.5,.2);bot.add(sp)}
+const ring=add(g,T(1.15,.04),glow(0x3fbf6b),0,.05,.3);ring.rotation.x=Math.PI/2;ring.visible=false;bots[k]={g,h,arms,lamp,ring,bot,legs,pintar:g.userData.pintar}}
 let drag=null,moved=0;const c=$("c");
 c.onpointerdown=e=>{drag=e.clientX;dy=e.clientY;pan=e.button===2||e.shiftKey;moved=0;c.setPointerCapture(e.pointerId)};c.oncontextmenu=e=>e.preventDefault();
 c.onpointermove=e=>{if(drag===null)return;const vx=e.clientX-drag,vy=e.clientY-dy;moved+=Math.abs(vx)+Math.abs(vy);if(pan){const k=.0035*24*zm;mv(-vx*k,vy*k)}else{rot+=vx*.006;pi=Math.max(.12,Math.min(1.45,pi+vy*.005))}drag=e.clientX;dy=e.clientY};
@@ -127,7 +157,7 @@ c.onpointerup=e=>{drag=null;if(moved>6)return;const r=c.getBoundingClientRect(),
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 setInterval(()=>{if(document.hidden)return;const w=c.clientWidth,hh=c.clientHeight;if(c.width!==w||c.height!==hh){R.setSize(w,hh,false);cam.aspect=w/hh;cam.updateProjectionMatrix()}
 zm+=(zt-zm)*.25;tx+=(ttx-tx)*.25;ty+=(tty-ty)*.25;tz+=(ttz-tz)*.25;const dist=24*zm*Math.max(1,1.3/cam.aspect);cam.position.set(tx+Math.sin(rot)*Math.cos(pi)*dist,Math.max(.35,ty+Math.sin(pi)*dist),tz+Math.cos(rot)*Math.cos(pi)*dist);cam.lookAt(tx,ty,tz);
-const t=still?0:performance.now()/1000;A.forEach(([k],i)=>{const b=bots[k],lv=nivel(k);b.h.rotation.y=Math.sin(t*(lv>1?1.6:.7)+i)*(lv>1?.12:.25);b.arms.forEach((a,j)=>a.rotation.x=lv&&!still?Math.sin(t*(lv>1?15:9)+j*3)*(lv>1?.22:.08):0);b.h.position.y=1.8+(lv>1&&!still?Math.abs(Math.sin(t*6))*.04:0);b.ring.visible=lv>1;if(lv>1)b.ring.scale.setScalar(1+Math.sin(t*5)*.06);b.lamp.material.color.setHex(lv>1?0x3fbf6b:st(k)[2])});R.render(sc,cam)},50);
+const t=still?0:performance.now()/1000;A.forEach(([k],i)=>{const b=bots[k],lv=nivel(k);b.h.rotation.y=Math.sin(t*(lv>1?1.6:.7)+i)*(lv>1?.12:.25);b.arms.forEach((a,j)=>a.rotation.x=lv&&!still?Math.sin(t*(lv>1?15:9)+j*3)*(lv>1?.22:.08):0);b.h.position.y=1.8+(lv>1&&!still?Math.abs(Math.sin(t*6))*.04:0);b.ring.visible=lv>1;if(lv>1)b.ring.scale.setScalar(1+Math.sin(t*5)*.06);b.lamp.material.color.setHex(lv>1?0x3fbf6b:st(k)[2]);social(b,k,lv,t)});charlar();if(vent&&t>0)vent.rotation.z+=.45;R.render(sc,cam)},50);
 }catch(e){$("c").hidden=true;$("src").textContent="Tu navegador no pudo mostrar el 3D. Los estados siguen en los botones."}
 let srv=false;
 const INS="Eres el director. Revisa oficina/cola.json: hay tareas con status \"ready\" y un campo \"request\" escrito por el usuario. Para cada una: entiéndela, divídela si hace falta, delégala en el agente adecuado como subagente, anota el plan en su log y cambia el estado a in_progress o blocked. No fusiones ni toques main. Al final dame un resumen y espera mi aprobación antes de programar.";
@@ -142,6 +172,70 @@ paint();lista();$("mt").value="";$("ms").textContent="Anotado solo en esta pági
 async function copiar(t,ok){try{await navigator.clipboard.writeText(t);$("ms").textContent=ok}catch(e){$("mt").value=t;$("ms").textContent="No pude copiar solo: el texto quedó en el cuadro, cópialo desde ahí."}}
 $("me").onclick=enviar;$("mc").onclick=()=>copiar(INS,"Instrucción copiada. Pégala en el chat de Copilot con el agente director.");$("mj").onclick=()=>copiar(JSON.stringify(d,null,2),"cola.json copiado.");
 fetch("./api/estado").then(r=>r.json()).then(x=>{if(!x.ok)throw 0;srv=true;$("md").textContent="Conectado al Codespace: lo que envíes se guarda en cola.json y las luces se actualizan solas.";setInterval(()=>{if(!document.hidden)recargar().catch(()=>{})},8000);setInterval(vigilar,3000)}).catch(()=>{});
+const CH=[["¿Qué lo qué, {b}? ¿Ya te tomaste el cafecito?","Todavía no, {b}. Dame un chin y voy.","Dale, que está recién colado."],
+["¿Qué hay de almuerzo hoy?","Moro de habichuelas con pollo guisado. ¿Te animas?","Claro, y con aguacate. ¡Eso es vida!"],
+["¡Qué calor, mi hermano! Esto está que arde.","Y anoche se fue la luz otra vez, tremendo apagón.","Menos mal que aquí hay inversor."],
+["¿Viste el juego de pelota anoche?","Sí, estuvo bueno hasta el último inning.","El año que viene sí ganamos, tú verás."],
+["Hoy el tapón en la avenida estaba imposible.","Yo cogí un motoconcho y llegué volando.","Pero con casco, ¿oíste?"],
+["A la hora del almuerzo echamos un dominó, ¿cierto?","¡Ya! Yo traigo las fichas y tú el café.","Trato hecho, compai."],
+["¿Viste cómo quedó el Colmado La Esquina Alegre?","Quedó brutal, hasta tiene letrero nuevo.","Falta que le pongan bachata de fondo."],
+["¿Y el domingo qué, {b}?","Mangú con los tres golpes en casa de mi abuela.","¡Qué rico! Guárdame un pedazo."],
+["Epa, {b}, ¿cómo amaneciste?","Bien, gracias a Dios. ¿Y tú?","Aquí, dándole duro al proyecto."],
+["Me antojé de un yaniqueque.","Yo de un chimi con todo.","Después del trabajo salimos a buscarlos."]];
+const PENS=["Voy por un cafecito.","Qué calor, ay mi madre.","Ojalá no se vaya la luz hoy.","¿Qué habrá de almuerzo?","Dame un chin de tiempo y termino."];
+const nom=k=>(A.find(a=>a[0]===k)||[])[1];
+function burbuja(b){if(b.bb)return b.bb;const cv=document.createElement("canvas");cv.width=420;cv.height=150;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(3.3,1.18,1);sp.position.set(0,4.55,0);sp.visible=false;sp.renderOrder=9;(b.bot||b.g).add(sp);return b.bb={cv,sp}}
+function decir(k,txt,ms){const b=bots[k];if(!b)return;const x=burbuja(b),c=x.cv.getContext("2d");c.clearRect(0,0,420,150);c.fillStyle="#fff";c.strokeStyle="#12302c";c.lineWidth=4;c.fillRect(6,6,408,118);c.strokeRect(6,6,408,118);c.beginPath();c.moveTo(190,124);c.lineTo(210,148);c.lineTo(230,124);c.fill();
+c.fillStyle="#12302c";c.font="bold 25px system-ui,sans-serif";c.textAlign="center";let l="",ls=[];txt.split(" ").forEach(p=>{if(c.measureText(l+p).width>380){ls.push(l);l=p+" "}else l+=p+" "});ls.push(l);ls.slice(0,3).forEach((t,i)=>c.fillText(t.trim(),210,40+i*32));
+x.sp.material.map.needsUpdate=true;x.sp.visible=true;const n=performance.now();b.s=b.s||{n:n+6000,acc:"",t0:0};b.s.habla=n+ms-400;b.s.oculta=n+ms}
+function charlar(){const n=performance.now();if(n>proxF){const lb=A.filter(x=>nivel(x[0])===0).length;if(proxF&&lb>=2)fiesta=n+42000;proxF=n+(proxF?100000+Math.random()*80000:25000)}
+const fe=fiesta>n;luces.forEach((m,i)=>m.color.setHSL(fe?((n/900)+i*.07)%1:.62,fe?.9:.4,fe?.5:.2));bocinas.forEach(w=>w.scale.setScalar(fe?1+Math.abs(Math.sin(n/220))*.12:1));if(bola)bola.rotation.y+=fe?.2:.02;
+if(fe&&Math.random()<.025){const d=A.map(x=>x[0]).filter(k=>bots[k]&&bots[k].s&&bots[k].s.tipo==="fiesta"&&bots[k].s.lleg);if(d.length)decir(d[Math.floor(Math.random()*d.length)],GR[Math.floor(Math.random()*GR.length)],2400)}
+
+if(ch){if(n<ch.sig)return;const fin=()=>{[ch.a,ch.b].forEach(k=>{if(bots[k]&&bots[k].s){bots[k].s.mira=null;bots[k].s.fin=n}});ch=null;proxCh=n+14000+Math.random()*16000};
+if(ch.i>=ch.l.length||nivel(ch.a)>0||nivel(ch.b)>0){fin();return}
+const q=ch.i%2?ch.b:ch.a,o=ch.i%2?ch.a:ch.b;decir(q,ch.l[ch.i].replace(/\{b\}/g,nom(o)),3600);ch.i++;ch.sig=n+3800;return}
+if(n<proxCh)return;const L=A.map(x=>x[0]).filter(k=>bots[k]&&nivel(k)===0&&!(bots[k].s&&bots[k].s.est==="out"));if(L.length<2){proxCh=n+6000;return}
+const a=L[Math.floor(Math.random()*L.length)],R2=L.filter(k=>k!==a),b=R2[Math.floor(Math.random()*R2.length)];
+bots[a].s=bots[a].s||{n:n+6000,acc:"",t0:0};bots[b].s=bots[b].s||{n:n+6000,acc:"",t0:0};bots[a].s.mira=b;bots[b].s.mira=a;bots[a].s.acc=bots[b].s.acc="";
+ch={a,b,l:CH[Math.floor(Math.random()*CH.length)],i:0,sig:n}}
+const RT={DIR:[[-2.9,-4.4],[-2.9,-2.2],[-4.5,-2.2],[-4.5,.75]],GEO:[[0,-4.4],[0,-2.2],[0,.75]],REF:[[0,-4.4],[0,-2.2],[0,.75]],MUN:[[2.85,-4.4],[2.85,-2.2],[4.2,-2.2],[4.2,.75]],DEV:[[2.9,2.4],[2.9,1.6],[3.5,1.6],[3.5,.75]],QA:[[3.5,2.4],[3.5,.75]],OPS:[[-2.2,2.1],[-2.2,1.5],[-3.5,1.5],[-3.5,.75]]};
+const CH2=[["Psst, {b}, ¿supiste lo que dicen del jefe?","¿Qué? Cuéntame, que aquí no se sabe nada.","Que fue por café y volvió con un yaniqueque."],["Oye, {b}, dicen que hay fiesta más tarde.","¿Fiesta? Yo estoy listo, compai.","Pero shhh, que no se entere nadie."],["¿Viste cómo llegó Ramón hoy?","Con cara de que no durmió por el apagón.","Pobre, tremendo calor también."]];
+const CH3=[["¡Epa, {b}! Dicen que te dormiste en la reunión.","¡Mentira! Yo estaba concentrado.","Con los ojos cerrados, ¿verdad?"],["{b}, ¿tú no ibas a invitar el café?","Eso fue la semana pasada, compai.","Siempre con una excusa, ¿oíste?"],["¿Esa camisa es nueva o la sacaste de la nevera?","¡Mira quién habla!","Dale, dale, era broma."]];
+const GR=["¡Wepa! ¡Dale que esto está encendido!","¡Suban ese volumen!","¡Eso, eso, a bailar!","¡Qué fiesta, mi hermano!"];
+const pos=b=>[b.g.position.x+b.bot.position.x,b.g.position.z+b.bot.position.z];
+function paso(b,dt,v){const m=b.m;if(!m)return 1;const p=pos(b),q=m.p[m.i],dx=q[0]-p[0],dz=q[1]-p[1],d=Math.hypot(dx,dz),sp=v*dt;
+if(d<=sp){b.bot.position.x+=dx;b.bot.position.z+=dz;if(++m.i>=m.p.length){b.m=null;return 1}return 0}
+b.bot.position.x+=dx/d*sp;b.bot.position.z+=dz/d*sp;let df=Math.atan2(dx,dz)-b.bot.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));b.bot.rotation.y+=df*.3;return 0}
+function salir(b,k,tipo,dest,cara,obj){const s=b.s,h=[b.g.position.x,b.g.position.z-.2],r=RT[k];s.est="out";s.tipo=tipo;s.obj=obj;s.cara=cara;s.lleg=0;s.reg=0;s.fin=0;s.mira=null;s.acc="";
+b.m={p:r.concat(dest),i:0};s.back=[h].concat(r,dest).reverse().slice(1)}
+function decidir(b,k,n){const s=b.s;if(fiesta>n){const x=21.6+Math.random()*4.6,z=-3.2+Math.random()*5.6;return salir(b,k,"fiesta",[[20.5,.75],[x,z]],Math.random()*.8-.4)}
+const L=A.map(a=>a[0]).filter(o=>o!==k&&bots[o]&&nivel(o)===0&&!(bots[o].s&&bots[o].s.est==="out")),r=Math.random();
+if(r<.4||!L.length)return salir(b,k,"cafe",[[14.8,.75],[14.8,-4.3]],Math.PI);
+const o=L[Math.floor(Math.random()*L.length)],d=RT[o].slice().reverse().slice(0,-1),u=d[d.length-1],q=bots[o].g.position;
+s.cherch=r>.75;salir(b,k,"visita",d,Math.atan2(q.x-u[0],q.z-.2-u[1]),o)}
+function social(b,k,lv,t){const n=performance.now(),s=b.s||(b.s={n:n+6000+Math.random()*9000,acc:"",t0:0,est:"sit",sal:n+20000+Math.random()*20000,pn:n}),dt=Math.min(.2,(n-s.pn)/1000);s.pn=n;
+if(!s.est){s.est="sit";s.sal=n+20000}const ey=b.h.userData.eyes,mo=b.h.userData.mouth,mov=t>0,out=s.est==="out";
+if(b.bb&&b.bb.sp.visible&&n>s.oculta)b.bb.sp.visible=false;
+if(lv>0){s.mira=null;s.acc="";if(b.bb)b.bb.sp.visible=false;b.h.rotation.x=0;if(mo)mo.scale.y=1;if(out&&!s.reg){s.reg=1;b.m={p:s.back,i:0}}if(!out){b.legs.forEach(l=>l.rotation.x=-1.5);return}}
+else if(out&&!s.reg&&((s.tipo==="fiesta"&&n>fiesta)||(s.fin&&n>s.fin))){s.reg=1;b.m={p:s.back,i:0}}
+if(!mov)return;
+const bl=(n%4300)<130;if(ey)ey.forEach(e=>e.scale.y=bl?.1:1);const habla=s.habla>n;if(mo)mo.scale.y=habla?1+Math.abs(Math.sin(n/70))*2.5:1;b.h.rotation.x=0;
+if(out){const lleg=paso(b,dt,lv>0?3.2:1.7),cam=!lleg;
+if(lleg&&s.reg){s.est="sit";s.reg=0;s.tipo="";b.bot.position.set(0,0,-.2);b.bot.rotation.y=0;b.bot.rotation.z=0;s.sal=n+25000+Math.random()*30000;b.legs.forEach(l=>l.rotation.x=-1.5);return}
+if(lleg&&!s.lleg){s.lleg=1;b.bot.rotation.y=s.cara;
+if(s.tipo==="cafe"){s.acc="cafe";s.t0=n;s.fin=n+6500}
+else if(s.tipo==="visita"){if(!ch&&bots[s.obj]&&nivel(s.obj)===0){ch={a:k,b:s.obj,l:(s.cherch?CH3:CH2)[Math.floor(Math.random()*3)],i:0,sig:n};bots[s.obj].s.mira=k;s.mira=s.obj}else s.fin=n+5000}}
+if(cam){b.bot.position.y=Math.abs(Math.sin(n/160))*.03;b.legs.forEach((l,j)=>l.rotation.x=Math.sin(n/160+j*Math.PI)*.6);b.arms.forEach((a,j)=>a.rotation.x=Math.sin(n/160+j*Math.PI)*.4);return}
+b.bot.position.y=0;b.legs.forEach(l=>l.rotation.x=0);
+if(s.tipo==="fiesta"&&s.lleg&&!s.reg){const o=k.charCodeAt(0)%5,w=n/235+o;b.bot.position.y=Math.abs(Math.sin(w))*.07;b.bot.rotation.z=Math.sin(w/2)*.12;b.arms[0].rotation.x=-2.4+Math.sin(w)*.8;b.arms[1].rotation.x=-2.4-Math.sin(w)*.8;b.legs.forEach((l,j)=>l.rotation.x=Math.sin(w+j*Math.PI)*.45);b.h.rotation.y=Math.sin(w/2)*.5;b.h.rotation.x=Math.sin(w)*.12;return}
+b.bot.rotation.z=0}else{b.legs.forEach(l=>l.rotation.x=-1.5);b.bot.position.y=0}
+if(s.mira&&bots[s.mira]){const q=bots[s.mira].g.position,p=b.g.position;let a=Math.atan2(q.x-p.x-b.bot.position.x,q.z-p.z-b.bot.position.z)-b.bot.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));b.h.rotation.y=Math.max(-1.1,Math.min(1.1,a));
+b.h.rotation.x=habla?Math.sin(n/300)*.08:Math.sin(n/700)*.06;if(habla)b.arms.forEach((a2,j)=>a2.rotation.x=-.5-.35*Math.sin(n/230+j*2));return}
+if(!out&&!s.acc&&(n>s.sal||fiesta>n)&&!ch){decidir(b,k,n);return}
+if(!s.acc&&!out&&n>s.n){s.acc=["cafe","cel","estira","piensa"][Math.floor(Math.random()*4)];s.t0=n;s.n=n+16000+Math.random()*14000;if(s.acc==="piensa")decir(k,PENS[Math.floor(Math.random()*PENS.length)],3600)}
+if(s.acc){const e=n-s.t0,D={cafe:3000,cel:6000,estira:2500,piensa:3600}[s.acc];if(e>D){if(out&&s.acc==="cafe"&&e<s.fin-s.t0-100){s.t0=n}else s.acc="";return}const v=Math.sin(e/D*Math.PI);
+if(s.acc==="cafe"){b.arms[1].rotation.x=-2.3*v;b.h.rotation.x=-.18*v}else if(s.acc==="cel"){b.arms[1].rotation.x=-1.9*v;b.h.rotation.x=.4*v}else if(s.acc==="estira"){b.arms.forEach(a=>a.rotation.x=-3*v);b.h.rotation.x=-.25*v}else b.h.rotation.y=.8*v}}
 function nivel(k){const p=pres[k];if(p&&p.estado==="trabajando"&&Date.now()-p.ultima<90000)return 2;return st(k)[0]==="in_progress"?1:0}
 function etiquetas(){const act=[];A.forEach(([k,n])=>{const p=pres[k]||{},lv=nivel(k);let t,c;
 if(lv>1){t="● Trabajando · "+(p.acciones||0);c="#1f9d55";act.push(n+" ("+ROL[k]+", "+(p.acciones||0)+" acciones)")}else if(lv){t="Tarea en curso";c="#b8860b"}else if(p.estado==="listo"&&Date.now()-(p.ultima||0)<600000){t="✔ Terminó";c="#2f7fd0"}else{t="Libre";c="#667"}
@@ -149,5 +243,5 @@ const b=bots[k];if(b&&b.txt!==t){b.txt=t;b.pintar(t,c)}});
 $("pa").textContent=act.length?"Trabajando ahora: "+act.join(" · "):"Ningún agente trabajando en este momento."}
 function seguir(){if(!$("sg").checked){sigue=null;return}const a=A.map(x=>x[0]).filter(k=>nivel(k)>1&&bots[k]).sort((p,q)=>pres[q].ultima-pres[p].ultima)[0];if(a&&sigue!==a){sigue=a;const p=bots[a].g.position;ttx=p.x;ttz=p.z;tty=1.5;zt=.25}}
 async function vigilar(){if(document.hidden)return;try{const r=await fetch("./api/presencia?"+Date.now());pres=await r.json();etiquetas();seguir()}catch(e){}}
-$("zin").onclick=()=>zt=cz(zt*.65);$("zout").onclick=()=>zt=cz(zt/.65);$("zall").onclick=()=>{zt=1;ttx=3.5;tty=.6;ttz=0;rot=.55;pi=.66};[["mL",()=>mv(-.9,0)],["mR",()=>mv(.9,0)],["mF",()=>mv(0,.9)],["mB",()=>mv(0,-.9)],["rL",()=>{rot-=.4}],["rR",()=>{rot+=.4}],["pU",()=>{pi=Math.min(1.45,pi+.2)}],["pD",()=>{pi=Math.max(.12,pi-.2)}]].forEach(([i,f])=>$(i).onclick=f);paint();fetch("./cola.json").then(r=>r.json()).then(x=>{load(x);$("src").textContent="Estados leídos de cola.json. Arrastra para girar."}).catch(()=>{});
+$("zin").onclick=()=>zt=cz(zt*.65);$("zout").onclick=()=>zt=cz(zt/.65);$("zall").onclick=()=>{zt=1.35;ttx=10;tty=.6;ttz=0;rot=.55;pi=.66};[["mL",()=>mv(-.9,0)],["mR",()=>mv(.9,0)],["mF",()=>mv(0,.9)],["mB",()=>mv(0,-.9)],["rL",()=>{rot-=.4}],["rR",()=>{rot+=.4}],["pU",()=>{pi=Math.min(1.45,pi+.2)}],["pD",()=>{pi=Math.max(.12,pi-.2)}]].forEach(([i,f])=>$(i).onclick=f);paint();fetch("./cola.json").then(r=>r.json()).then(x=>{load(x);$("src").textContent="Estados leídos de cola.json. Arrastra para girar."}).catch(()=>{});
 </script></body></html>
